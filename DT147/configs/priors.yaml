@@ -1,0 +1,197 @@
+# External & Paper Priors for DT147 v2 (WP4 & WP5)
+# Every entry MUST include: value, ci95, source, n, quality (high|suspect|assumed), transform
+
+southampton_ols_intention:
+  r2:
+    value: 0.342
+    ci95: [0.29, 0.39]
+    source: "Southampton PMT (doi:10.5258/SOTON/D2946), OLS INT ~ SE + SUS + SEV + expert"
+    n: 800
+    quality: high
+    transform: identity
+  intercept:
+    value: 1.4715
+    ci95: [1.0844, 1.8586]
+    source: "Southampton PMT OLS"
+    n: 800
+    quality: high
+    transform: identity
+  beta_se:
+    value: 0.1646
+    ci95: [0.1228, 0.2063]
+    source: "Southampton PMT OLS"
+    n: 800
+    quality: high
+    transform: linear_predictor
+  beta_sus:
+    value: 0.3400
+    ci95: [0.2635, 0.4164]
+    source: "Southampton PMT OLS"
+    n: 800
+    quality: high
+    transform: linear_predictor
+  beta_sev:
+    value: 0.2527
+    ci95: [0.1885, 0.3169]
+    source: "Southampton PMT OLS"
+    n: 800
+    quality: high
+    transform: linear_predictor
+  beta_expert:
+    value: 0.0527
+    ci95: [-0.0224, 0.1278]
+    source: "Southampton PMT OLS"
+    n: 800
+    quality: high
+    transform: linear_predictor
+
+southampton_se_gender:
+  male_mean:
+    value: 4.199
+    ci95: [4.10, 4.30]
+    source: "Southampton PMT Q11_1-3 (Male)"
+    n: 398
+    quality: high
+    transform: identity
+  female_mean:
+    value: 3.849
+    ci95: [3.75, 3.95]
+    source: "Southampton PMT Q11_1-3 (Female)"
+    n: 398
+    quality: high
+    transform: identity
+  rank_biserial_r:
+    value: 0.229
+    ci95: [0.15, 0.31]
+    source: "Southampton PMT Mann-Whitney U (p=1.83e-8)"
+    n: 796
+    quality: high
+    transform: identity
+
+sein_informal_risks:
+  pin_sharing_prob:
+    value: 0.1861
+    ci95: [0.123, 0.264]
+    source: "Sein et al. (2026) Q22d, Fig 2, p.9-10"
+    n: 129
+    quality: high
+    transform: probability
+  device_control_prob:
+    value: 0.1000
+    ci95: [0.054, 0.165]
+    source: "Sein et al. (2026) Q22e/text, p.10"
+    n: 129
+    quality: high
+    transform: probability
+  bad_advice_prob:
+    value: 0.1318
+    ci95: [0.079, 0.203]
+    source: "Sein et al. (2026) Q22a, Fig 2, p.10"
+    n: 129
+    quality: high
+    transform: probability
+  dependency_prob:
+    value: 0.1473
+    ci95: [0.091, 0.220]
+    source: "Sein et al. (2026) Q22b, Fig 2, p.10"
+    n: 129
+    quality: high
+    transform: probability
+  male_bad_advice_logit_offset:
+    value: 0.45
+    ci95: [0.05, 0.85]
+    source: "Sein et al. (2026) Table 9 Q22a directional effect (no microdata)"
+    n: 129
+    quality: assumed
+    transform: logit_offset
+  low_edu_pin_logit_offset:
+    value: 0.40
+    ci95: [0.02, 0.78]
+    source: "Sein et al. (2026) Table 9 Q22d directional effect (no microdata)"
+    n: 129
+    quality: assumed
+    transform: logit_offset
+
+sein_help_avoidance:
+  fear_disturb_prob:
+    value: 0.2196
+    ci95: [0.15, 0.30]
+    source: "Sein et al. (2026) Q18-Q20, p.7"
+    n: 129
+    quality: high
+    transform: probability
+  embarrassed_prob:
+    value: 0.1463
+    ci95: [0.09, 0.22]
+    source: "Sein et al. (2026) Q18-Q20, p.7"
+    n: 129
+    quality: high
+    transform: probability
+  self_solve_prob:
+    value: 0.5122
+    ci95: [0.42, 0.60]
+    source: "Sein et al. (2026) Q18-Q20, p.7"
+    n: 129
+    quality: high
+    transform: probability
+  gave_up_prob:
+    value: 0.2683
+    ci95: [0.19, 0.35]
+    source: "Sein et al. (2026) Q18-Q20, p.7"
+    n: 129
+    quality: high
+    transform: probability
+
+cybersafe_sensitivity:
+  no_mfa_pct:
+    value: 0.610
+    ci95: [0.52, 0.70]
+    source: "CyberSafe raked (Mendeley bgj9s92x9f, suspect quality)"
+    n: 331
+    quality: suspect
+    transform: probability
+  no_pm_pct:
+    value: 0.587
+    ci95: [0.50, 0.67]
+    source: "CyberSafe raked (Mendeley bgj9s92x9f, suspect quality)"
+    n: 331
+    quality: suspect
+    transform: probability
+
+guide_module_deltas:
+  delta_zero_cred:
+    value: 0.25
+    ci95: [0.04, 0.60]
+    alpha: 2.0
+    beta: 6.0
+    source: "Design assumption: Beta(2,6) multiplier on PIN sharing"
+    n: 0
+    quality: assumed
+    transform: beta_multiplier
+  delta_hands_off:
+    value: 0.2857
+    ci95: [0.05, 0.65]
+    alpha: 2.0
+    beta: 5.0
+    source: "Design assumption: Beta(2,5) multiplier on device control"
+    n: 0
+    quality: assumed
+    transform: beta_multiplier
+  delta_empathy:
+    value: 0.375
+    ci95: [0.10, 0.70]
+    alpha: 3.0
+    beta: 5.0
+    source: "Design assumption: Beta(3,5) multiplier on help avoidance"
+    n: 0
+    quality: assumed
+    transform: beta_multiplier
+  delta_escalation:
+    value: 0.25
+    ci95: [0.04, 0.60]
+    alpha: 2.0
+    beta: 6.0
+    source: "Design assumption: Beta(2,6) multiplier on escalation error"
+    n: 0
+    quality: assumed
+    transform: beta_multiplier

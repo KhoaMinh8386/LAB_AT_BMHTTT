@@ -1,0 +1,11 @@
+dataset_name,file_path,row_count,column_count,missing_values,missing_pct,data_integrity_status
+table1_interviewees,data/raw/paper_tables/table1_interviewees.csv,13,4,0,0.0,VALID
+table2_support_themes,data/raw/paper_tables/table2_support_themes.csv,8,4,0,0.0,VALID
+table3_concerns_themes,data/raw/paper_tables/table3_concerns_themes.csv,4,3,0,0.0,VALID
+table4_survey_mapping,data/raw/paper_tables/table4_survey_mapping.csv,10,7,0,0.0,VALID
+table5_demographics,data/raw/paper_tables/table5_demographics.csv,37,6,0,0.0,VALID
+table6_needs,data/raw/paper_tables/table6_needs.csv,22,8,0,0.0,VALID
+table7_chisquare,data/raw/paper_tables/table7_chisquare.csv,22,14,0,0.0,VALID
+table8_labels,data/raw/paper_tables/table8_labels.csv,11,4,0,0.0,VALID
+table9_anova,data/raw/paper_tables/table9_anova.csv,12,14,0,0.0,VALID
+table5_validation,data/processed/table5_validation.csv,37,10,27,7.3,VALID

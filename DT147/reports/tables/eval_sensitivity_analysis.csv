@@ -1,0 +1,11 @@
+parameter_variation,baseline_strict_pct,variant_strict_pct,strict_advantage_pct,baseline_mean_sus,variant_mean_sus,sus_advantage,h1_robust,h2_robust,overall_conclusion_robust
+Nominal (Baseline Parameters),41.33,60.0,18.67,64.0,79.67,15.67,True,True,True
+Skill +20%,60.0,81.33,21.33,68.67,82.17,13.5,True,True,True
+Skill -20%,2.67,24.0,21.33,54.17,76.93,22.77,True,True,True
+Anxiety +20%,40.0,60.0,20.0,63.67,79.67,16.0,True,True,True
+Anxiety -20%,44.0,60.0,16.0,64.67,79.67,15.0,True,True,True
+Trust +20%,45.33,62.67,17.33,65.0,79.87,14.87,True,True,True
+Trust -20%,34.67,60.0,25.33,62.33,79.67,17.33,True,True,True
+Guide Clarity +20%,44.0,64.0,20.0,64.67,79.97,15.3,True,True,True
+Guide Clarity -20%,40.0,60.0,20.0,63.67,79.67,16.0,True,True,True
+"Adverse Environment (Anxiety +20%, Skill -20%)",1.33,20.0,18.67,53.83,76.73,22.9,True,True,True

@@ -1,0 +1,65 @@
+\section{Thiết Kế Nghiên Cứu, Persona và Kịch Bản Tác Vụ}
+\label{sec:study_design}
+
+\subsection{Cam Kết Đăng Ký Trước (Pre-registration) và Giả Thuyết Nghiên Cứu}
+
+Nhằm đảm bảo tính minh bạch khoa học và ngăn chặn hành vi lựa chọn kết quả thiên lệch (cherry-picking / p-hacking), toàn bộ thiết kế thực nghiệm, tiêu chí đo lường và các giả thuyết nghiên cứu đã được cam kết bằng văn bản tại \texttt{docs/prereg.md} trước khi tiến hành ma trận thực nghiệm:
+
+\begin{itemize}
+    \item \textbf{Giả thuyết H1 (Strict Task Success Rate):} Người dùng sử dụng Cẩm nang Phân vai (Role-Aware Guide) đạt tỷ lệ hoàn thành tác vụ thành công nghiêm ngặt cao hơn có ý nghĩa thống kê so với Cẩm nang Đối chứng FAQ (Baseline):
+    \[
+    H_0^{(1)}: p_{\text{variant}} \le p_{\text{baseline}} \quad \text{vs} \quad H_1^{(1)}: p_{\text{variant}} > p_{\text{baseline}}
+    \]
+    Kiểm định: McNemar hiệu chỉnh Edwards (paired) và khoảng tin cậy Bootstrap 95\% CI với 2,000 lần lấy mẫu lại.
+    \item \textbf{Giả thuyết H2 (System Usability Scale - SUS):} Điểm Usability chuẩn hóa (thang 0--100 theo Brooke 1996) của cẩm nang Variant cao hơn Baseline ít nhất $+5.0$ điểm (mức tối thiểu có ý nghĩa thực tiễn theo Sauro \& Lewis 2012):
+    \[
+    H_0^{(2)}: \mu_{\text{variant}} - \mu_{\text{baseline}} < 5.0 \quad \text{vs} \quad H_1^{(2)}: \mu_{\text{variant}} - \mu_{\text{baseline}} \ge 5.0
+    \]
+    Kiểm định: Wilcoxon signed-rank test cặp đôi và độ lớn tác động Cliff's $\delta$.
+    \item \textbf{Giả thuyết H3 (Hiệu ứng tương tác kỹ năng số / Equity):} Người dùng có kỹ năng số ban đầu thấp ($\le 2/5$) nhận được mức cải thiện tỷ lệ thành công lớn hơn so với người dùng kỹ năng số cao ($\ge 4/5$).
+    \item \textbf{Giả thuyết H4 (Độ tin cậy mã hóa định tính \& Bão hòa chủ đề):} Độ đồng thuận liên mã hóa đạt Cohen's $\kappa \ge 0.60$ và đường tích lũy mã định tính đạt điểm bão hòa ($\ge 95\%$ tổng mã) trong vòng dưới 20 bản ghi phỏng vấn.
+\end{itemize}
+
+\subsection{Nguyên Tắc Đạo Đức và Cơ Chế Bảo Vệ Ngoại Tuyến Tuyệt Đối}
+
+Đề tài DT147 tuân thủ nghiêm ngặt các nguyên tắc đạo đức nghiên cứu tương tác người-máy (HCI) và Usable Security:
+\begin{enumerate}
+    \item \textbf{Không sử dụng dữ liệu định danh cá nhân thật (Zero PII):} Toàn bộ personas tham gia mô phỏng và chạy thử nghiệm đều là nhân tạo (\textit{synthetic personas}), được gắn nhãn minh bạch \texttt{data\_origin="synthetic"}.
+    \item \textbf{Chế độ Local-only bắt buộc (\texttt{assert\_local\_only}):} Mã nguồn tích hợp cơ chế bảo vệ trong \texttt{src/dt147/utils/guards.py}. Mọi lời gọi mạng ra địa chỉ Internet công cộng bên ngoài đều bị chặn và kích hoạt ngoại lệ ngay lập tức, ngăn ngừa hoàn toàn nguy cơ rò rỉ dữ liệu hoặc gửi dữ liệu qua API bên thứ ba.
+\end{enumerate}
+
+\subsection{Mô Hình Hóa Personas Hiệu Chuẩn Theo Bảng 5}
+
+Để phản ánh chân thực cơ cấu người dùng gia đình tại Estonia, các personas được sinh ngẫu nhiên có kiểm soát theo phân phối xác suất biên của Bảng 5 (Sein et al., 2026):
+\begin{itemize}
+    \item \textbf{Ràng buộc phân nhánh logic:} Nếu \texttt{has\_caregiver = yes}, biến \texttt{support\_sufficient} bắt buộc phải có giá trị $\in \{\text{yes}, \text{maybe}, \text{no}\}$ và \texttt{need\_caregiver = null}. Ngược lại, nếu \texttt{has\_caregiver = no}, biến \texttt{need\_caregiver} $\in \{\text{yes}, \text{no}\}$ và \texttt{support\_sufficient = null}.
+    \item \textbf{Kiểm định độ lệch hiệu chuẩn ($N=10,000$):} Thử nghiệm sinh mẫu lớn với seed cố định chứng minh độ lệch tuyệt đối lớn nhất giữa tần suất sinh và số liệu Bảng 5 chỉ là $\max |\text{dev}| = 0.85\% \le 1.0\%$.
+    \item \textbf{Bộ mẫu phân tầng $N=60$ cho thực nghiệm:} Đảm bảo sự hiện diện của các nhóm thiểu số (tiểu học, nghĩa vụ quân sự, giới tính khác) với cờ đánh dấu \texttt{oversampled} minh bạch.
+\end{itemize}
+
+\subsection{Danh Mục 10 Kịch Bản Tác Vụ An Ninh Mạng (Scenarios Catalog)}
+
+Dựa trên 22 tình huống nhu cầu được xếp hạng trong Bảng 6 của bài báo gốc, nhóm nghiên cứu đã xây dựng danh mục chuẩn hóa gồm 10 kịch bản tác vụ đại diện cho toàn bộ các nhóm câu hỏi RQ1 (Bảng \ref{tab:scenario_catalog}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Danh mục 10 kịch bản tác vụ an ninh mạng ánh xạ từ Bảng 6 (Sein et al., 2026).}
+\label{tab:scenario_catalog}
+\begin{tabular}{llllccl}
+\hline
+\textbf{Mã ID} & \textbf{Tên kịch bản} & \textbf{Mã Q} & \textbf{Hạng Bảng 6} & \textbf{Nhu cầu (\%)} & \textbf{Mức rủi ro} & \textbf{Phân loại} \\
+\hline
+\texttt{SCN-01} & Thiết bị nghi bị xâm nhập & Q8j & Hạng 1 & 88.44 & Critical & Xử lý sự cố \\
+\texttt{SCN-02} & Thiết bị IoT bị dùng tấn công & Q8k & Hạng 2 & 87.08 & High & Xử lý sự cố \\
+\texttt{SCN-03} & Mã độc tống tiền (Ransomware) & Q7f & Hạng 3 & 79.59 & Critical & Xử lý sự cố \\
+\texttt{SCN-04} & Tài khoản Email nghi bị hack & Q7b & Hạng 5 & 71.43 & Critical & Xử lý sự cố \\
+\texttt{SCN-05} & Tài khoản MXH bị chiếm đoạt & Q7a & Hạng 8 & 67.34 & High & Xử lý sự cố \\
+\texttt{SCN-06} & Cấu hình bảo mật router Wi-Fi & Q8h & Hạng 10 & 65.31 & Medium & Vệ sinh số \\
+\texttt{SCN-07} & Nhập mã PIN vào trang phishing & Q7c & Hạng 13 & 61.22 & Critical & Xử lý sự cố \\
+\texttt{SCN-08} & Mã xác minh OTP không khớp & Q7d & Hạng 16 & 57.82 & Critical & Xử lý sự cố \\
+\texttt{SCN-09} & Thiết bị thu thập dữ liệu ngầm & Q9d & Hạng 7 & 68.03 & Medium & Minh bạch DL \\
+\texttt{SCN-10} & Thiết lập xác thực 2 bước MFA & Q8b & Hạng 22 & 42.18 & Low & Vệ sinh số \\
+\hline
+\end{tabular}
+\end{table}

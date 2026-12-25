@@ -1,0 +1,13 @@
+dataset,chi_so,chua_trong_so,trong_so_Sein,CI95_lo,CI95_hi,chenh_lech
+Southampton,"Tự hiệu quả (SE, 1–6)",4.022,4.007,3.938,4.072,-0.015
+Southampton,"Ý định áp dụng (INT, 1–6)",5.292,5.32,5.275,5.365,0.029
+Southampton,"Mức nhạy cảm rủi ro (SUS, 1–6)",5.453,5.487,5.444,5.526,0.034
+Southampton,"Mức nghiêm trọng (SEV, 1–6)",5.066,5.089,5.033,5.141,0.023
+Southampton,% tự nhận là chuyên gia công nghệ,46.25,38.984,36.083,42.169,-7.266
+Southampton,% tự tin bảo vệ được (SE ≥ 4),62.5,61.723,57.415,65.543,-0.777
+CyberSafe (>=18),% không dùng / không biết 2FA,64.653,60.998,54.414,67.074,-3.655
+CyberSafe (>=18),% không dùng / không biết trình quản lý mật khẩu,61.027,58.72,52.285,64.792,-2.307
+CyberSafe (>=18),% tự đánh giá nhận thức ≥ 4/5,52.87,50.686,45.303,57.162,-2.184
+CyberSafe (>=18),% tự tin bảo vệ dữ liệu ≥ 4/5,52.266,48.629,42.776,54.7,-3.637
+CyberSafe (>=18),% phản ứng rủi ro với tin “tài khoản bị khóa”,54.683,57.126,50.842,63.122,2.443
+CyberSafe (>=18),% hiếm khi/không bao giờ kiểm tra người gửi,25.982,26.005,20.916,31.597,0.023

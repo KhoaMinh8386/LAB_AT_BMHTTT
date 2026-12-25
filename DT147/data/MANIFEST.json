@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "project": "dt147-informal-support",
+  "generated_at": "2026-10-26T16:59:58.299592+00:00",
+  "files": [
+    {
+      "path": "data/raw/paper_tables/table4_survey_mapping.csv",
+      "source": "Sein et al. (2026), Table 4, DOI: 10.1093/cybsec/tyag006",
+      "license": "CC BY 4.0",
+      "retrieved_at": "2026-10-25T23:30:00Z",
+      "method": "manual_extraction_and_script_generation",
+      "sha256": "e4b4ec54ab42be4a2ce228c9f6c11c7f39a934a8da1935073e029f56fd8edd2c",
+      "schema_name": "Table4Row",
+      "row_count": 10,
+      "data_origin": "paper_aggregate"
+    },
+    {
+      "path": "data/raw/paper_tables/table5_demographics.csv",
+      "source": "Sein et al. (2026), Table 5, DOI: 10.1093/cybsec/tyag006",
+      "license": "CC BY 4.0",
+      "retrieved_at": "2026-10-25T23:30:00Z",
+      "method": "manual_extraction_and_script_generation",
+      "sha256": "bfdcc12dd93916e2b2b26b8fa4fb213707c617bb7af5ba8b0dff80172ec59ee7",
+      "schema_name": "Table5Row",
+      "row_count": 37,
+      "data_origin": "paper_aggregate"
+    },
+    {
+      "path": "data/raw/paper_tables/table6_needs.csv",
+      "source": "Sein et al. (2026), Table 6, DOI: 10.1093/cybsec/tyag006",
+      "license": "CC BY 4.0",
+      "retrieved_at": "2026-10-25T23:30:00Z",
+      "method": "manual_extraction_and_script_generation",
+      "sha256": "443a14f20df700e1f3f50fbc8cde7db2e429bf6858ff25bf05b1b0a9e0fcb2db",
+      "schema_name": "Table6Row",
+      "row_count": 22,
+      "data_origin": "paper_aggregate"
+    },
+    {
+      "path": "data/processed/table5_validation.csv",
+      "source": "Derived from Table 5 verification script",
+      "license": "CC BY 4.0",
+      "retrieved_at": "2026-10-25T23:30:00Z",
+      "method": "manual_extraction_and_script_generation",
+      "sha256": "7fde1e9d595ade37e03b528ff8fe039345e9231089d34d1edd7fd0422f4faf83",
+      "schema_name": "Table5ValidationRow",
+      "row_count": 37,
+      "data_origin": "paper_aggregate"
+    },
+    {
+      "path": "data/raw/external/southampton_pmt/Private_Citizen_Perceptions_of_Cybersecurity.xlsx",
+      "source": "University of Southampton PMT Dataset (UK, Prolific)",
+      "license": "CC BY 4.0",
+      "doi": "doi:10.5258/SOTON/D2946",
+      "role": "primary_external",
+      "sha256": "85836f9b0a14689547fe3a085a979320016ffcbc3e54215f4f5b143dd3762fb6",
+      "row_count": 800,
+      "col_count": 69,
+      "data_origin": "external_microdata"
+    },
+    {
+      "path": "data/raw/external/cybersafe/CyberSafe_Raw_Dataset.csv",
+      "source": "CyberSafe Survey Dataset (Mendeley Data bgj9s92x9f)",
+      "license": "CC BY 4.0",
+      "doi": "Mendeley Data bgj9s92x9f",
+      "role": "sensitivity_only",
+      "sha256": "85c0caae5df50b003dfa2f9f0f71d4fef66cbbc430a9f3c0b71d15d5c09ea96a",
+      "row_count": 382,
+      "col_count": 26,
+      "data_origin": "external_microdata"
+    },
+    {
+      "path": "data/raw/external/cybersafe/CyberSafe_Cleaned_Dataset.csv",
+      "source": "CyberSafe Cleaned Survey Dataset (Mendeley Data bgj9s92x9f)",
+      "license": "CC BY 4.0",
+      "doi": "Mendeley Data bgj9s92x9f",
+      "role": "sensitivity_only",
+      "sha256": "4238938c657afca9cab4e6cd17a81220147247eb3a7112af1440fd53763c578e",
+      "row_count": 382,
+      "col_count": 25,
+      "data_origin": "external_microdata"
+    }
+  ]
+}

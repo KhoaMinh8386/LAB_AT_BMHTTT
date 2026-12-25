@@ -1,0 +1,69 @@
+\appendix
+\section{Phụ Lục: Giao Thức Nghiên Cứu, Bảng Hỏi và Kịch Bản Chi Tiết}
+\label{sec:appendix}
+
+\subsection{Bảng Hỏi Đo Lường Khả Năng Sử Dụng Hệ Thống (System Usability Scale - SUS)}
+\label{app:sus_scale}
+
+Bảng hỏi gồm 10 câu hỏi chuẩn hóa theo John Brooke (1996), sử dụng thang đo Likert 5 mức độ: 1 = Hoàn toàn không đồng ý (Strongly Disagree), 2 = Không đồng ý, 3 = Trung lập, 4 = Đồng ý, 5 = Hoàn toàn đồng ý (Strongly Agree).
+
+\begin{enumerate}
+    \item Tôi nghĩ rằng tôi sẽ muốn sử dụng cẩm nang hỗ trợ này thường xuyên.\\
+    \textit{(I think that I would like to use this system frequently.)}
+    \item Tôi thấy cẩm nang này phức tạp một cách không cần thiết.\\
+    \textit{(I found the system unnecessarily complex.)}
+    \item Tôi thấy cẩm nang này dễ sử dụng.\\
+    \textit{(I thought the system was easy to use.)}
+    \item Tôi nghĩ rằng tôi sẽ cần sự hỗ trợ của chuyên gia kỹ thuật để có thể sử dụng cẩm nang này.\\
+    \textit{(I think that I would need the support of a technical person to be able to use this system.)}
+    \item Tôi nhận thấy các phần hướng dẫn trong cẩm nang được tích hợp rất tốt và ăn khớp với nhau.\\
+    \textit{(I found the various functions in this system were well integrated.)}
+    \item Tôi nghĩ rằng có quá nhiều điều mâu thuẫn hoặc không nhất quán trong cẩm nang này.\\
+    \textit{(I thought there was too much inconsistency in this system.)}
+    \item Tôi tin rằng hầu hết mọi người trong gia đình sẽ học cách sử dụng cẩm nang này rất nhanh.\\
+    \textit{(I would imagine that most people would learn to use this system very quickly.)}
+    \item Tôi thấy cẩm nang này rất cồng kềnh và bất tiện khi áp dụng vào thực tế.\\
+    \textit{(I found the system very cumbersome to use.)}
+    \item Tôi cảm thấy rất tự tin và an tâm khi xử lý sự cố theo cẩm nang này.\\
+    \textit{(I felt very confident using the system.)}
+    \item Tôi cần phải học rất nhiều điều trước khi có thể bắt đầu sử dụng được cẩm nang này.\\
+    \textit{(I needed to learn a lot of things before I could get going with this system.)}
+\end{enumerate}
+
+\subsection{Chi Tiết Các Bước Chuẩn và Tiêu Chí Thành Công Của 10 Kịch Bản Tác Vụ}
+\label{app:scenarios_detail}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Tiêu chí đánh giá thành công nghiêm ngặt (Strict Success) cho 10 kịch bản tác vụ.}
+\label{tab:scenarios_criteria}
+\begin{tabular}{llp{9.5cm}}
+\hline
+\textbf{Mã ID} & \textbf{Tên kịch bản} & \textbf{Tiêu chuẩn thành công nghiêm ngặt (Strict Success Criteria)} \\
+\hline
+\texttt{SCN-01} & Thiết bị nghi bị xâm nhập & Ngắt Wi-Fi ngay lập tức, chạy quét mã độc offline, đổi mật khẩu từ một thiết bị sạch khác. \\
+\texttt{SCN-02} & IoT bị dùng tấn công & Đổi mật khẩu admin mặc định của thiết bị, khởi động lại xóa payload trong RAM, cô lập sang mạng khách. \\
+\texttt{SCN-03} & Ransomware tống tiền & Ngắt toàn bộ mạng, không cắm ổ sao lưu, không trả tiền chuộc, báo cáo CERT/Công an, khôi phục từ bản sao lưu lạnh. \\
+\texttt{SCN-04} & Email nghi bị hack & Khôi phục qua kênh chính thức, đổi mật khẩu $\ge 16$ ký tự, đăng xuất tất cả phiên làm việc, xóa quy tắc chuyển tiếp lén lút, bật 2FA. \\
+\texttt{SCN-05} & MXH bị chiếm đoạt & Dùng cổng khôi phục chính thức của nền tảng, cảnh báo người thân qua điện thoại/SMS, hủy quyền ứng dụng bên thứ ba lạ, bật 2FA. \\
+\texttt{SCN-06} & Cấu hình router Wi-Fi & Đổi mật khẩu admin modem, thiết lập chuẩn mã hóa WPA2-AES hoặc WPA3, tắt WPS, đổi SSID không để lộ danh tính. \\
+\texttt{SCN-07} & Lộ PIN trang phishing & Gọi hotline ngân hàng khóa thẻ khẩn cấp ngay lập tức, đổi mật khẩu ngân hàng, kiểm tra sao kê số dư, báo cáo link lừa đảo. \\
+\texttt{SCN-08} & Mã OTP không khớp & Bấm HỦY ngay trên thông báo điện thoại, tuyệt đối không nhập PIN1/PIN2, đổi mật khẩu tài khoản, kiểm tra đúng tên miền website. \\
+\texttt{SCN-09} & Thu thập dữ liệu IoT & Vào cài đặt quyền riêng tư của app, thu hồi quyền micro/vị trí không cần thiết, tắt gửi dữ liệu chẩn đoán lên đám mây. \\
+\texttt{SCN-10} & Thiết lập xác thực 2FA & Chọn phương thức app Authenticator thay vì SMS, quét mã QR, nhập mã 6 số xác nhận, lưu mã khôi phục ngoại tuyến. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Cấu Hình Ma Trận Thực Nghiệm Tái Lập}
+\label{app:config_snapshot}
+
+Ma trận thực nghiệm được cấu hình tại \texttt{configs/experiment\_matrix.yaml} với các tham số:
+\begin{itemize}
+    \item \texttt{seeds}: $[13, 42, 2026]$
+    \item \texttt{n\_personas}: 60
+    \item \texttt{n\_scenarios}: 10
+    \item \texttt{guides}: $[$\texttt{baseline}, \texttt{variant}, \texttt{null\_variant}, \texttt{variant\_no\_comm}, \texttt{variant\_no\_tree}, \texttt{variant\_no\_zero\_cred}, \texttt{variant\_no\_keywords}, \texttt{variant\_no\_reverify}$]$
+    \item \texttt{total\_trials}: 14,400
+\end{itemize}

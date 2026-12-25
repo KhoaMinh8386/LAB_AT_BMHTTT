@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5,T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{float}
+
+\geometry{
+  a4paper,
+  left=25mm,
+  right=25mm,
+  top=25mm,
+  bottom=25mm
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!70!black,
+  pdftitle={DT147: Đánh Giá Hỗ Trợ An Ninh Không Chính Thức Cho Người Dùng Gia Đình},
+  pdfauthor={Nhóm Nghiên Cứu Đề Tài DT147}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small DT147: Cybersecurity Caregiving Research Report}
+\rhead{\small Sein et al. (2026) Selective Replication \& Extension}
+\cfoot{\thepage}
+
+\title{\textbf{\LARGE Đánh Giá Hỗ Trợ An Ninh Mạng Không Chính Thức Cho Người Dùng Gia Đình}\\[0.5em]
+\large \textit{Tái Lập Có Chọn Lọc và Mở Rộng Can Thiệp Cẩm Nang Phân Vai Từ Nghiên Cứu Của Sein et al. (2026)}\\[0.3em]
+\normalsize Báo Cáo Nghiên Cứu Tổng Hợp Toàn Diện --- Đề Tài DT147}
+
+\author{\textbf{Nhóm Nghiên Cứu Đề Tài DT147}\\[0.2em]
+\normalsize Phòng Thí Nghiệm An Toàn và Tương Tác Người-Máy (HCI \& Usable Security)\\[0.2em]
+\normalsize Mã nguồn và Dữ liệu: \url{https://github.com/dt147-team/dt147-informal-support}}
+
+\date{\textbf{Tháng 10 Năm 2026}}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/00_abstract}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\tableofcontents
+\newpage
+
+\input{sections/01_introduction}
+\input{sections/02_paper_review_and_audit}
+\input{sections/03_study_design}
+\input{sections/04_data_manifest}
+\input{sections/05_methodology}
+\input{sections/06_experiment_matrix}
+\input{sections/07_results}
+\input{sections/08_error_ablation_sensitivity}
+\input{sections/09_discussion_threats_limits}
+\input{sections/10_conclusion}
+\input{sections/11_independent_contributions}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\newpage
+\input{sections/12_appendix}
+
+\end{document}

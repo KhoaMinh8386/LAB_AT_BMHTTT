@@ -1,0 +1,39 @@
+{
+  "status": "success",
+  "total_files": 3,
+  "files": [
+    {
+      "id": "table4_mapping",
+      "path": "data/raw/paper_tables/table4_survey_mapping.csv",
+      "source": "Sein et al. (2026), Table 4, DOI: 10.1093/cybsec/tyag006",
+      "license": "CC BY 4.0",
+      "data_origin": "paper_aggregate",
+      "schema_name": "Table4Row",
+      "sha256": "e4b4ec54ab42be4a2ce228c9f6c11c7f39a934a8da1935073e029f56fd8edd2c",
+      "row_count": 10,
+      "verified": true
+    },
+    {
+      "id": "table5_demographics",
+      "path": "data/raw/paper_tables/table5_demographics.csv",
+      "source": "Sein et al. (2026), Table 5, DOI: 10.1093/cybsec/tyag006",
+      "license": "CC BY 4.0",
+      "data_origin": "paper_aggregate",
+      "schema_name": "Table5Row",
+      "sha256": "bfdcc12dd93916e2b2b26b8fa4fb213707c617bb7af5ba8b0dff80172ec59ee7",
+      "row_count": 37,
+      "verified": true
+    },
+    {
+      "id": "table6_needs",
+      "path": "data/raw/paper_tables/table6_needs.csv",
+      "source": "Sein et al. (2026), Table 6, DOI: 10.1093/cybsec/tyag006",
+      "license": "CC BY 4.0",
+      "data_origin": "paper_aggregate",
+      "schema_name": "Table6Row",
+      "sha256": "443a14f20df700e1f3f50fbc8cde7db2e429bf6858ff25bf05b1b0a9e0fcb2db",
+      "row_count": 22,
+      "verified": true
+    }
+  ]
+}

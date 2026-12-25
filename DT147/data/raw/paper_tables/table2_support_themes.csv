@@ -1,0 +1,9 @@
+type,category,content,source_page
+Reactive Support,Topics,"account hijacking, phishing, device inspection, privacy and security settings, good passwords, security and privacy of platforms, confusion from different PIN codes",5
+Reactive Support,Timing,"during or right after recovering from an incident, during general IT support",5
+Reactive Support,Strategies and activities,"diagnosing, recovering, inspecting, configuring, reporting, encouraging self-sufficiency by providing keywords for googling; avoid touching cybersecurity caregivee's device, instruct to find solution themselves (rather than cybersecurity caregiver resolves the issue)",5
+Reactive Support,Principles,"analysis security needs of cybersecurity caregivee (confidentiality, integrity, availability), explain from caregiver's point of view (not caregivee's), reject requests to hack",5
+Proactive Support,Topics,"phishing, multi-factor authentication, password management, good passwords, ad blocker, open source software, privacy-invasive apps, screen lock, encrypting-decrypting files, DigiDoc client, i-voting and verifying vote",5
+Proactive Support,Timing,"when visiting caregivee, at dinner table, at Christmas, upon caregiver's experience of a threat",5
+Proactive Support,Strategies and activities,"sharing info on social media, sharing articles/blog posts directly to caregivees, sharing personal experience (e.g., showing a recent phishing mail), device inspection, asking intriguing questions about preparedness to face a certain loss, disclosing cybersecurity caregiver's expertise in cybersecurity, party tricks",5
+Proactive Support,Principles,"explain from caregiver's point of view (not caregivee's), promoting via threatening is unethical",5

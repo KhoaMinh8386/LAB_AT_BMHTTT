@@ -1,0 +1,8 @@
+stratum,group,n_trials,baseline_strict_pct,variant_strict_pct,strict_gain_pct,baseline_sus,variant_sus,sus_gain
+Digital Skill,Low Skill (1-2),540,0.0,0.0,0.0,35.86,54.11,18.25
+Digital Skill,Medium Skill (3),820,0.24,15.61,15.37,51.36,72.02,20.66
+Digital Skill,High Skill (4-5),2240,50.98,63.93,12.95,68.9,84.25,15.35
+Security Anxiety,High Anxiety (>=0.6),100,0.0,36.0,36.0,44.3,72.0,27.7
+Security Anxiety,Low/Mod Anxiety (<0.6),3500,32.69,43.54,10.86,60.39,77.09,16.69
+Role,Help-Seeker,1800,29.0,40.0,11.0,57.5,75.5,17.99
+Role,Supporter,1800,34.56,46.67,12.11,62.39,78.39,16.0

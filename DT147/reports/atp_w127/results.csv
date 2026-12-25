@@ -1,0 +1,31 @@
+﻿muc_tieu,bo_dau_vao,mo_hinh,cv_bacc_mean,cv_bacc_std,accuracy_mean,accuracy_std,balanced_accuracy_mean,balanced_accuracy_std,f1_mean,f1_std,roc_auc_mean,roc_auc_std,xu_ly_mat_can_bang,ghi_chu_trong_so
+y1_PWMAN,A,Dummy,0.506,0.0103,0.5956,0.0622,0.4991,0.0035,0.2155,0.1867,0.4991,0.0035,Mốc đối chứng (không xử lý mất cân bằng),Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y1_PWMAN,A,LogisticRegression,0.605,0.0022,0.6016,0.0124,0.5981,0.0149,0.495,0.0201,0.6371,0.0206,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y1_PWMAN,A,CHAID,0.5644,0.0165,0.6593,0.0107,0.5575,0.0307,0.3249,0.0918,0.6242,0.0132,CHAID không hỗ trợ class_weight,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y1_PWMAN,A,RandomForest,0.6099,0.0019,0.5962,0.0101,0.5971,0.0112,0.497,0.0135,0.633,0.0199,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y1_PWMAN,A,XGBoost,0.6098,0.0034,0.5932,0.0108,0.5974,0.0137,0.4992,0.0176,0.6333,0.0172,scale_pos_weight=2.004,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y1_PWMAN,B,Dummy,0.506,0.0103,0.5956,0.0622,0.4991,0.0035,0.2155,0.1867,0.4991,0.0035,Mốc đối chứng (không xử lý mất cân bằng),Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y1_PWMAN,B,LogisticRegression,0.6215,0.0065,0.6117,0.0131,0.6209,0.0086,0.5263,0.0096,0.6613,0.0069,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y1_PWMAN,B,CHAID,0.5549,0.0163,0.665,0.0031,0.5478,0.028,0.2689,0.1111,0.6525,0.0116,CHAID không hỗ trợ class_weight,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y1_PWMAN,B,RandomForest,0.6233,0.0008,0.6124,0.0181,0.6148,0.0077,0.5164,0.0036,0.6644,0.0052,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y1_PWMAN,B,XGBoost,0.6185,0.0054,0.6057,0.0054,0.6111,0.0019,0.514,0.006,0.6578,0.0072,scale_pos_weight=2.004,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y2_PWPREF,A,Dummy,0.5054,0.0077,0.5134,0.0192,0.4996,0.0035,0.5918,0.0915,0.4996,0.0035,Mốc đối chứng (không xử lý mất cân bằng),Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y2_PWPREF,A,LogisticRegression,0.5389,0.0064,0.5198,0.0073,0.5214,0.0088,0.5266,0.0036,0.5367,0.0058,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y2_PWPREF,A,CHAID,0.5273,0.0019,0.5474,0.0071,0.5216,0.0069,0.6767,0.0153,0.5308,0.0081,CHAID không hỗ trợ class_weight,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y2_PWPREF,A,RandomForest,0.5365,0.0092,0.5158,0.0076,0.5129,0.0042,0.5495,0.0291,0.5357,0.0079,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y2_PWPREF,A,XGBoost,0.5362,0.0062,0.5124,0.0086,0.5091,0.0077,0.5495,0.0169,0.5347,0.0025,scale_pos_weight=0.869,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y2_PWPREF,B,Dummy,0.5054,0.0077,0.5134,0.0192,0.4996,0.0035,0.5918,0.0915,0.4996,0.0035,Mốc đối chứng (không xử lý mất cân bằng),Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y2_PWPREF,B,LogisticRegression,0.5769,0.0029,0.5753,0.0096,0.5732,0.0099,0.603,0.0077,0.5986,0.0083,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y2_PWPREF,B,CHAID,0.5592,0.0072,0.5756,0.0116,0.5665,0.0159,0.6364,0.0098,0.5902,0.0058,CHAID không hỗ trợ class_weight,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y2_PWPREF,B,RandomForest,0.5755,0.002,0.5803,0.0048,0.5753,0.0055,0.6225,0.0017,0.6017,0.0091,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y2_PWPREF,B,XGBoost,0.5731,0.0033,0.5743,0.0195,0.5719,0.02,0.6035,0.0166,0.6018,0.0149,scale_pos_weight=0.869,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y3_UPDATEPREF,A,Dummy,0.5013,0.0022,0.7701,0.0642,0.5053,0.0092,0.8659,0.0474,0.5053,0.0092,Mốc đối chứng (không xử lý mất cân bằng),Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y3_UPDATEPREF,A,LogisticRegression,0.5521,0.0116,0.5968,0.0259,0.5634,0.0422,0.712,0.0203,0.585,0.044,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y3_UPDATEPREF,A,CHAID,0.5007,0.0012,0.8057,0.0024,0.5005,0.0009,0.8923,0.0016,0.5679,0.0366,CHAID không hỗ trợ class_weight,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y3_UPDATEPREF,A,RandomForest,0.5533,0.0148,0.5985,0.0331,0.5493,0.0153,0.7156,0.037,0.5734,0.0368,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y3_UPDATEPREF,A,XGBoost,0.5502,0.0173,0.6219,0.0163,0.548,0.0303,0.74,0.0217,0.5727,0.0415,scale_pos_weight=0.238,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y3_UPDATEPREF,B,Dummy,0.5013,0.0022,0.7701,0.0642,0.5053,0.0092,0.8659,0.0474,0.5053,0.0092,Mốc đối chứng (không xử lý mất cân bằng),Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y3_UPDATEPREF,B,LogisticRegression,0.588,0.0085,0.6558,0.015,0.6021,0.0271,0.7638,0.0103,0.6372,0.0303,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y3_UPDATEPREF,B,CHAID,0.5108,0.0016,0.8075,0.0012,0.5078,0.001,0.893,0.0008,0.605,0.034,CHAID không hỗ trợ class_weight,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y3_UPDATEPREF,B,RandomForest,0.5878,0.0066,0.6723,0.0089,0.5964,0.0224,0.78,0.0054,0.6392,0.0257,class_weight='balanced',Huấn luyện không dùng trọng số khảo sát WEIGHT_W127
+y3_UPDATEPREF,B,XGBoost,0.5882,0.0079,0.6509,0.0194,0.599,0.0287,0.7596,0.0147,0.6311,0.0272,scale_pos_weight=0.238,Huấn luyện không dùng trọng số khảo sát WEIGHT_W127

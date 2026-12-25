@@ -1,0 +1,6 @@
+ablated_guide_condition,removed_component,full_variant_strict_pct,ablated_strict_pct,marginal_strict_drop_pct,full_variant_sus,ablated_sus,marginal_sus_drop,sus_drop_ci_95_low,sus_drop_ci_95_high,relative_importance_rank
+variant_ablate_escalation,Escalation Decision Tree (Emergency Gate),43.33,41.17,2.17,76.94,70.94,6.0,5.6895,6.3175,1
+variant_ablate_privacy,Zero-Credential Protocol (PIN Protection),43.33,41.17,2.17,76.94,73.45,3.49,3.2826,3.7153,2
+variant_ablate_scripts,Communication Scripts (Anxiety Reduction),43.33,39.94,3.39,76.94,74.59,2.36,2.2028,2.5271,3
+variant_ablate_self_reliance,Self-Reliance Keywords (Coaching Prompt),43.33,41.17,2.17,76.94,74.83,2.12,1.9784,2.2653,4
+variant_ablate_reverification,Reverification & Clean Remote Exit,43.33,41.17,2.17,76.94,74.83,2.12,1.9784,2.2653,5

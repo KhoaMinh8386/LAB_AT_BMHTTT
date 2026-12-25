@@ -1,0 +1,45 @@
+{
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26200",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel"
+  },
+  "python": {
+    "version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "version_info": [
+      3,
+      14,
+      3
+    ],
+    "executable": "C:\\Users\\ITSO.VN\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+  },
+  "hardware": {
+    "cpu_count_physical": 6,
+    "cpu_count_logical": 12,
+    "ram_total_bytes": 16905981952,
+    "ram_total_gb": 15.74,
+    "ram_available_gb": 3.34
+  },
+  "packages": {
+    "dt147": "0.1.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "pydantic": "2.12.5",
+    "typer": "0.27.2",
+    "pyyaml": "6.0.3",
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2",
+    "psutil": "7.2.2",
+    "pyarrow": "23.0.0",
+    "pytest": "9.0.2",
+    "hypothesis": "6.170.9",
+    "ruff": "0.17.2",
+    "black": "26.10.1",
+    "detect-secrets": "1.5.0"
+  }
+}

@@ -1,0 +1,29 @@
+project:
+  name: "dt147-informal-support"
+  version: "0.1.0"
+  description: "Cybersecurity Caregiving Evaluation & Extension"
+
+environment:
+  local_only: true
+  offline_mode: true
+  allow_external_network: false
+
+seed:
+  default: 2026
+  evaluation_seeds: [13, 42, 2026, 7, 21, 99, 123, 314, 555, 777]
+
+logging:
+  level: "INFO"
+  format: "jsonl"
+  runs_dir: "experiments/runs"
+
+paper:
+  doi: "10.1093/cybsec/tyag006"
+  age_label_normalization: true
+  use_soft_dependencies: false
+
+paths:
+  data_raw: "data/raw/paper_tables"
+  data_processed: "data/processed"
+  data_synthetic: "data/synthetic"
+  reports_dir: "reports"

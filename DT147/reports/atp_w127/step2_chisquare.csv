@@ -1,0 +1,13 @@
+﻿muc_tieu,bien_nhan_khau,ten_bien_vi,n,so_nhom_x,chi2_khong_trong_so,df,p_raw,cramers_v,o_ky_vong_duoi_5,canh_bao_o_nho,p_holm,y_nghia_holm_005,ghi_chu
+y1_PWMAN,F_AGECAT,Nhóm tuổi,4942,5,227.8301,4,3.869827017914239e-48,0.2147,0/10,Không,4.643792421497087e-47,Có,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y1_PWMAN,F_GENDER,Giới tính,4942,4,12.337,3,0.006313500241188598,0.05,1/8,Có,0.024525278743572642,Có,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y1_PWMAN,F_EDUCCAT,Học vấn,4942,4,54.5289,3,8.653727875911205e-12,0.105,1/8,Có,7.788355088320085e-11,Có,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y1_PWMAN,F_INTFREQ,Tần suất dùng Internet,4942,6,132.1162,5,8.46061495794658e-27,0.1635,2/12,Có,9.306676453741237e-26,Có,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y2_PWPREF,F_AGECAT,Nhóm tuổi,4957,5,49.3373,4,4.965316512697167e-10,0.0998,0/10,Không,3.972253210157734e-09,Có,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y2_PWPREF,F_GENDER,Giới tính,4957,4,8.5583,3,0.03577866911834966,0.0416,0/8,Không,0.07155733823669932,Không,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y2_PWPREF,F_EDUCCAT,Học vấn,4957,4,12.4,3,0.0061313196858931605,0.05,0/8,Không,0.024525278743572642,Có,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y2_PWPREF,F_INTFREQ,Tần suất dùng Internet,4957,6,22.3383,5,0.00045146376540298376,0.0671,2/12,Có,0.002708782592417903,Có,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y3_UPDATEPREF,F_AGECAT,Nhóm tuổi,4770,5,17.5403,4,0.0015173034932474956,0.0606,1/10,Có,0.007586517466237478,Có,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y3_UPDATEPREF,F_GENDER,Giới tính,4770,4,6.3311,3,0.09656518070022158,0.0364,1/8,Có,0.09656518070022158,Không,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y3_UPDATEPREF,F_EDUCCAT,Học vấn,4770,4,35.2967,3,1.0544879607112376e-07,0.086,1/8,Có,7.381415724978664e-07,Có,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)
+y3_UPDATEPREF,F_INTFREQ,Tần suất dùng Internet,4770,6,80.0666,5,8.126835249605967e-16,0.1296,0/12,Không,8.126835249605967e-15,Có,Chi-square không trọng số (hạn chế: không dùng WEIGHT_W127)

@@ -1,0 +1,12 @@
+trait,desired_pct,desired_n_approx,actual_pct_notebook,actual_n_approx,verification_status,notes
+accuracy,17.23,81,17.17,79,TODO_verify_against_OUP_figure1,Check swap with accessibility (17.17 vs 16.30) against OUP Figure 1
+speed,16.17,76,11.52,53,verified_integer_match,53/460 = 11.52%
+accessibility,14.04,66,16.30,75,TODO_verify_against_OUP_figure1,Check swap with accuracy (16.30 vs 17.17) against OUP Figure 1
+understandability,11.91,56,12.61,58,verified_integer_match,58/460 = 12.61%
+cost,11.28,53,15.43,71,verified_integer_match,71/460 = 15.43%
+availability,7.45,35,6.52,30,verified_integer_match,30/460 = 6.52%
+official sources,7.23,34,6.09,28,TODO_verify_against_OUP_figure1,Check swap with discreetness (6.09 vs 4.78) against OUP Figure 1
+discreetness,7.02,33,4.78,22,TODO_verify_against_OUP_figure1,Check swap with official sources (4.78 vs 6.09) against OUP Figure 1
+familiarity,3.40,16,4.57,21,verified_integer_match,21/460 = 4.57%
+effortlessness,2.77,13,2.61,12,verified_integer_match,12/460 = 2.61%
+location,1.49,7,2.39,11,verified_integer_match,11/460 = 2.39%

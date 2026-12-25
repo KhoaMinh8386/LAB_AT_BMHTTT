@@ -1,0 +1,4 @@
+guide_name,false_negative,false_positive,true_negative,true_positive,All
+baseline,1217,3,537,43,1800
+variant,0,1,539,1260,1800
+All,1217,4,1076,1303,3600

@@ -1,0 +1,50 @@
+\section{Ma Trận Thực Nghiệm Có Kiểm Soát và Theo Dõi Tài Nguyên}
+\label{sec:experiment_matrix}
+
+\subsection{Thiết Kế Ma Trận Nhân Tố Đầy Đủ (Full Factorial Design)}
+
+Để kiểm tra toàn diện hiệu năng của các cẩm nang, nhóm nghiên cứu thiết lập ma trận thực nghiệm có kiểm soát đa nhân tố được cấu hình tại \texttt{configs/experiment\_matrix.yaml}:
+
+\begin{equation}
+\text{Tổng số lượt thử} = 8 \text{ Cẩm nang} \times 3 \text{ Seeds} \times 60 \text{ Personas} \times 10 \text{ Tác vụ} = 14,400 \text{ trials}
+\end{equation}
+
+Trong đó:
+\begin{itemize}
+    \item \textbf{8 Cấu hình cẩm nang:}
+    \begin{enumerate}
+        \item \texttt{baseline}: Cẩm nang FAQ tĩnh thông thường ($Q = 0.10$).
+        \item \texttt{variant}: Cẩm nang phân vai hoàn chỉnh đầy đủ 5 module ($Q = 0.35$).
+        \item \texttt{null\_variant}: Biến thể kiểm soát rỗng ($Q = 0.10$).
+        \item \texttt{variant\_no\_comm}: Biến thể bóc tách tắt kịch bản giao tiếp ($Q = 0.30$).
+        \item \texttt{variant\_no\_tree}: Biến thể bóc tách tắt cây quyết định leo thang ($Q = 0.30$).
+        \item \texttt{variant\_no\_zero\_cred}: Biến thể bóc tách tắt quy tắc Zero-Credential ($Q = 0.30$).
+        \item \texttt{variant\_no\_keywords}: Biến thể bóc tách tắt từ khóa tự tra cứu ($Q = 0.30$).
+        \item \texttt{variant\_no\_reverify}: Biến thể bóc tách tắt bước xác minh lại ($Q = 0.30$).
+    \end{enumerate}
+    \item \textbf{3 Hạt giống ngẫu nhiên cố định:} $\mathcal{S} = \{13, 42, 2026\}$. Mỗi hạt giống điều khiển việc tái sinh mẫu persona, nhiễu ngẫu nhiên trong đánh giá và thứ tự tác vụ hoàn toàn độc lập.
+    \item \textbf{60 Personas phân tầng:} Đại diện cho cấu trúc nhân khẩu học Estonia (Bảng 5), bao gồm cả các nhóm hiếm được gán nhãn \texttt{oversampled}.
+    \item \textbf{10 Kịch bản an ninh mạng chuẩn hóa:} Bao phủ đầy đủ 22 nhu cầu Bảng 6 và các nhóm câu hỏi RQ1.
+\end{itemize}
+
+\subsection{Theo Dõi Toàn Diện Gói Hiện Vật Thực Nghiệm (Artifact Package)}
+
+Mỗi lần chạy ma trận thực nghiệm qua lệnh \texttt{dt147 run --matrix} đều tự động đóng gói đầy đủ 7 tệp hiện vật kiểm toán trong thư mục định danh thời gian \texttt{experiments/runs/<run\_id>/}:
+\begin{enumerate}
+    \item \texttt{config.snapshot.yaml}: Ảnh chụp cấu hình nguyên bản đã sử dụng.
+    \item \texttt{git\_sha.txt}: Mã băm Git commit chính xác của mã nguồn tại thời điểm thực thi.
+    \item \texttt{env.txt}: Thông tin hệ điều hành, phiên bản Python và danh sách gói thư viện đã cài đặt.
+    \item \texttt{resources.json}: Số lượng CPU, dung lượng RAM khả dụng và tài nguyên phần cứng.
+    \item \texttt{timing.json}: Thời gian thực thi tổng thể và thời gian trung bình trên từng lượt thử.
+    \item \texttt{log.jsonl}: Bản ghi nhật ký sự kiện có cấu trúc theo từng tác vụ.
+    \item \texttt{results.parquet}: Bảng dữ liệu kết quả đầy đủ với 14,400 dòng, lưu trữ dạng cột nén Snappy.
+\end{enumerate}
+
+\subsection{Chi Phí Tính Toán và Hiệu Năng}
+
+Toàn bộ ma trận 14,400 lượt thử nghiệm được thực thi hoàn toàn cục bộ trên máy tính cá nhân (CPU Intel Core i7, 6 nhân vật lý / 12 luồng logic, 16GB RAM):
+\begin{itemize}
+    \item \textbf{Tổng thời gian thực thi ma trận:} $0.939$ giây (trung bình chỉ $0.065$ ms/trial).
+    \item \textbf{Dung lượng lưu trữ:} Tệp Parquet nén có dung lượng $846.6$ KB.
+    \item \textbf{Chi phí API:} \$0.00 USD (0 token sử dụng, tuân thủ nguyên tắc \texttt{assert\_local\_only}).
+\end{itemize}

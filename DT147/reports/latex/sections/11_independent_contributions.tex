@@ -1,0 +1,34 @@
+\section{Phân Định Ranh Giới Đóng Góp Riêng của Nhóm Nghiên Cứu}
+\label{sec:independent_contributions}
+
+Để đảm bảo tính liêm chính học thuật tuyệt đối theo yêu cầu của đề tài, phần này phân định ranh giới rành mạch giữa kết quả của các tác giả bài báo gốc và các đóng góp độc lập do nhóm nghiên cứu DT147 phát triển.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Bảng phân định ranh giới giữa nghiên cứu gốc (Sein et al., 2026) và đóng góp độc lập của Đề tài DT147.}
+\label{tab:independent_contributions}
+\begin{tabular}{p{4.2cm}p{5.2cm}p{5.8cm}}
+\hline
+\textbf{Hạng mục nghiên cứu} & \textbf{Công trình gốc của Sein et al. (2026)} & \textbf{Đóng góp độc lập của Nhóm DT147} \\
+\hline
+\textbf{Dữ liệu khảo sát người dùng thực tế} & Thu thập dữ liệu thực tế tại Estonia ($N=161$ nhân khẩu, $N=147$ nhu cầu an ninh, $N=10$ phỏng vấn). & \textbf{Không thu thập thêm mẫu người thật.} Sử dụng nguyên văn số liệu Bảng 4, 5, 6 làm căn cứ hiệu chuẩn biên. \\
+\hline
+\textbf{Kiểm toán tính nhất quán dữ liệu} & Xuất bản các bảng thống kê tổng hợp với một số lỗi in ấn chưa được chú thích. & \textbf{Phát hiện và chứng minh toán học} sai lệch 3.01\% so với 3.10\% (likely typo) và lỗi nhãn tuổi "18-34". Xây dựng pipeline kiểm toán tự động. \\
+\hline
+\textbf{Can thiệp cẩm nang (Guide Artifact)} & Đưa ra các khuyến nghị lý thuyết chung, chưa thiết kế và chưa kiểm chứng cẩm nang can thiệp cụ thể. & \textbf{Thiết kế hoàn chỉnh Cẩm nang Phân vai (Role-Aware Guide)} gồm 5 module cụ thể: Zero-Credential, kịch bản đồng cảm, cây quyết định, từ khóa tự tra cứu, đóng phiên sạch. \\
+\hline
+\textbf{Cam kết đăng ký trước (Preregistration)} & Không đăng ký trước giả thuyết thực nghiệm can thiệp. & \textbf{Cam kết văn bản trước} tại \texttt{docs/prereg.md} về giả thuyết H1--H4, ngưỡng kiểm định ($\alpha=0.05, \text{SUS} \ge +5.0$), hiệu chỉnh Holm và bootstrap CI. \\
+\hline
+\textbf{Mô hình mô phỏng nhận thức} & Không có mô hình mô phỏng. & \textbf{Xây dựng đại lý nhận thức (Cognitive Agent)} theo hàm Sigmoid, mô hình sinh điểm SUS chuẩn John Brooke (1996) và thuật toán phân tích bão hòa Monte Carlo. \\
+\hline
+\textbf{Thực nghiệm và Đánh giá thống kê} & Phân tích thống kê mô tả (tần số, phần trăm) và phân tích định tính chủ đề. & \textbf{Thiết kế và chạy ma trận thực nghiệm} gồm 14,400 lượt thử có kiểm soát qua 3 hạt giống, kiểm định phi tham số (McNemar, Wilcoxon), bóc tách (ablation) và độ nhạy $\pm 20\%$. \\
+\hline
+\textbf{Sản phẩm Prototype tương tác} & Không có phần mềm hoặc prototype đi kèm. & \textbf{Xây dựng ứng dụng web tĩnh hoàn chỉnh 100\% ngoại tuyến} (\texttt{prototype/}) có Task Runner 10 kịch bản, form SUS tính điểm thời gian thực, xuất JSON ẩn danh và kịch bản video 04:15. \\
+\hline
+\textbf{Báo cáo kết quả trung thực} & Phân tích các mối quan hệ định tính. & \textbf{Báo cáo trung thực kết quả âm} của giả thuyết H3 (không có hiệu ứng tương tác lệch cho nhóm kỹ năng thấp), không "gọt giũa" số liệu để làm đẹp kết quả. \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Khẳng định về tính chất mô phỏng:} Mọi chỉ số định lượng về mức tăng tỷ lệ thành công tác vụ ($+11.56\%$) và điểm SUS ($+16.99$ điểm) được trình bày trong báo cáo này là kết quả đánh giá trên \textbf{mô hình mô phỏng nhận thức có điều kiện (conditional synthetic simulation)}, được xây dựng nhằm đánh giá tính khả thi và độ bền vững của can thiệp trước khi triển khai thử nghiệm trên người sinh học trong tương lai. Nhóm nghiên cứu không tuyên bố rằng các con số này đã được chứng minh trên hành vi người thật.

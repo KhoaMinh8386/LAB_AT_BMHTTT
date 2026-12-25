@@ -1,0 +1,17 @@
+# Calibration configuration for WP2 (Raking / IPF)
+# Target marginals are read dynamically from data/raw/paper_tables/table5_demographics.csv
+
+raking:
+  seed: 42
+  n_bootstrap: 1000
+  weight_cap_multiplier: 5.0  # nominal default; cap=None used for sensitivity
+  nominal_variant: "cap=5.0"
+  sensitivity_variant: "cap=None"
+  max_iter: 200
+  tol: 1.0e-8
+
+age_interpolation:
+  assumption: "Uniform distribution within Table 5 age bins when mapping to external dataset age bins."
+  limitation_L4: "Raking matches 1D marginal distributions only; it does NOT recover joint multivariate distributions."
+  southampton_bins: ["18 to 29", "30 to 49", "50 to 69", "70 or over"]
+  cybersafe_bins: ["18-25", "26-30", "31-40", "41+"]

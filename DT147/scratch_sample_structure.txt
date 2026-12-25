@@ -1,0 +1,34 @@
+  P195 [List Bullet]: Bổ sung kiểm thử Mixed Content ở môi trường hostname kiểm soát có nguồn tin cậy phù hợp, không dựa trên ngoại lệ localhost.
+P196 [List Bullet]: Chạy CI trên GitHub, lưu job run, artifacts và demo một lần gate FAIL rồi PASS sau khi sửa lỗi.
+P197 [Heading 1]: TÀI LIỆU THAM KHẢO
+P198 [Normal]: [1] Grindal, K.; Mueller, M.; Srivastava, V. (2025). Non-governmental governance of trust on the internet: WebPKI as public good. Journal of Cybersecurity 11(1), tyaf018. DOI: https://doi.org/10.1093/cybsec/tyaf018
+P199 [Normal]: [2] OWASP WebGoat. Release v2026.5. https://github.com/WebGoat/WebGoat/releases/tag/v2026.5 (tham chiếu nguồn gốc mã nguồn và phiên bản).
+P200 [Normal]: [3] OWASP WebGoat. Project introduction and instructions. https://owasp.org/www-project-webgoat/
+P201 [Normal]: [4] OWASP. HTTP Strict Transport Security Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html
+P202 [Normal]: [5] OWASP. Transport Layer Security Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
+P203 [Normal]: [6] MDN Web Docs. Mixed content. https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content
+P204 [Normal]: [7] OWASP ZAP. ZAP Baseline Scan. https://www.zaproxy.org/docs/docker/baseline-scan/
+P205 [Normal]: [8] GitHub Docs. About releases; Downloading source code archives. https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+P206 [Normal]: [9] Python Playwright. Installation and pytest integration. https://playwright.dev/python/docs/intro
+P207 [Normal]: [10] RFC 9325. Recommendations for Secure Use of TLS and DTLS. https://www.rfc-editor.org/rfc/rfc9325.html
+P208 [Normal]: [11] Kết quả PowerShell/CMD và ảnh chụp thử nghiệm DT032 do người thực hiện cung cấp ngày 19–20/10/2026: HTTP headers, OpenSSL handshake, pytest, audit ba lần, GitHub Actions CI và các báo cáo ZAP riêng theo site (nguồn thực nghiệm của đề tài, xem Phụ lục).
+P209 [Normal]: [12] Bảng “160 đề tài Bài tập lớn An toàn & Bảo mật HTTT 2026–2027”, dòng DT032, STT 32 (tệp đề bài do giảng viên cung cấp).
+P210 [Normal]: [13] OWASP ZAP 2.17.0. DT032 HTTPS Security Assessment (Vulnerable), báo cáo HTML “2026-10-19-ZAP-Report-localhost.html”, 19/10/2026; sites: 5080 và 5443. [14] OWASP ZAP 2.17.0. DT032 Hardened Security Assessment, báo cáo HTML “zap_dt032_hardened.html”, 20/10/2026; sites: 5180 và 5543. Các báo cáo nguồn được lưu kèm hồ sơ minh chứng.
+P211 [Heading 1]: PHỤ LỤC A. MA TRẬN KIỂM THỬ VÀ CÔNG THỨC
+P213 [Normal]: Công thức: Recall = TP/(TP + FN); Precision = TP/(TP + FP); FPR = FP/(FP + TN); Specificity = TN/(TN + FP); Accuracy = (TP + TN)/(TP + TN + FP + FN); test-case coverage = số ca đã thực hiện / tổng ca được thiết kế. Khi mẫu nhỏ và do người thiết kế kiểm soát, báo cáo rõ giới hạn ngoại suy.
+P215 [Heading 1]: PHỤ LỤC B. LỆNH TÁI LẬP TỐI THIỂU
+P216 [Code DT032]: cd C:\Users\Admin\DT032_HTTPS_Security
+P217 [Code DT032]: docker compose up -d
+P218 [Code DT032]: docker compose ps
+P219 [Code DT032]: curl.exe -sS -o NUL -w "HTTP %{http_code}\n" http://127.0.0.1:5080/
+P220 [Code DT032]: curl.exe -sS -D - -o NUL http://127.0.0.1:5180/
+P221 [Code DT032]: .\.venv\Scripts\python.exe -m pytest tests -v
+P222 [Code DT032]: .\.venv\Scripts\python.exe -m tools.dt032_audit --repeat 3 --gate
+P223 [Code DT032]: .\.venv\Scripts\python.exe -m tools.make_experiment_report
+P224 [Code DT032]: .\.venv\Scripts\python.exe -m tools.record_manifest
+P225 [Code DT032]: .\.venv\Scripts\python.exe -m pip freeze > requirements-local-freeze.txt
+P227 [Normal]: Lưu ý: các lệnh chỉ hoạt động khi môi trường `.venv`, hai file certs và source code đã nằm đúng thư mục project. Trong CI, workflow sinh chứng chỉ mới và sẽ không dùng đường dẫn Windows. Trước khi nộp, phải đưa vào README lệnh tạo chứng chỉ, cài phụ thuộc và khởi động Docker từ thư mục rỗng.
+P228 [Normal]: Các tệp chứng chỉ cá nhân phải được loại khỏi repository. File PDF/Word không thay thế mã nguồn và bằng chứng đầu ra. Đính kèm báo cáo pytest, summary.json, results.csv, báo cáo ZAP phân tách và link GitHub Actions.
+P230 [Heading 1]: PHỤ LỤC C. DANH MỤC TỆP MINH CHỨNG ĐÃ ĐỐI CHIẾU
+P232 [Heading 1]: PHỤ LỤC D. BẢNG ĐỐI CHIẾU TÁM NHÓM YÊU CẦU DT032
+P233 [Normal]: Bảng phụ lục tổng hợp trực tiếp tám bước tại dòng DT032 trong bảng giao đề 2026–2027. Mỗi hàng chỉ ghi những kết quả có căn cứ từ ZIP do người thực hiện cung cấp; các kiểm tra bổ sung trên nền tảng độc lập hoặc chứng chỉ công khai được phân loại là hướng phát triển, không ghi như kết quả đã hoàn thành.

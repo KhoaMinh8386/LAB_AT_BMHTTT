@@ -1,0 +1,4 @@
+hypothesis,baseline_stat,variant_stat,difference,ci_95_low,ci_95_high,test_used,test_statistic,p_value,effect_size_metric,effect_size_value,prereg_threshold,decision
+H1: Strict Task Success (Variant > Baseline),31.78,43.33,11.56,10.06,13.06,Paired McNemar (Edwards corrected),206.0048,0.0,Cohen's h,0.2393,> 0.0% (p < 0.05),REJECT H0 (Supported)
+H2: Usability Scale (SUS Variant - Baseline >= +5.0),59.95,76.94,17.0,16.57,17.44,Paired Wilcoxon signed-rank,0.0,0.0,Cliff's delta,0.5632,Delta >= +5.0 points,REJECT H0 (Supported)
+H3: Persona Interaction (Low-Skill Gain > High-Skill Gain),12.95,0.0,-12.95,-16.45,-9.45,Difference-in-Differences (DiD),-12.95,0.5,Percentage point DiD,-12.95,DiD > 0.0%,FAIL TO REJECT H0

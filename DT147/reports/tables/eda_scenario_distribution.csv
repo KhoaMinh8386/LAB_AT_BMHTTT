@@ -1,0 +1,11 @@
+scenario_id,name,question_code,rank_in_paper,category,risk_level,assistance_needed_pct,ask_immediately_pct,ask_after_search_pct,num_correct_steps,num_failure_points,difficulty_score
+SCN-01,Device Possibly Compromised,Q8j,1,incident_handling,critical,88.44,41.5,29.25,5,3,4.0
+SCN-02,Home IoT Device Used in Attack,Q8k,2,incident_handling,high,87.08,41.5,30.61,5,2,3.4
+SCN-03,Ransomware Infection & Extortion,Q7f,3,incident_handling,critical,79.59,47.62,16.33,5,2,3.6
+SCN-04,Email Account Suspected Taken Over,Q7b,5,incident_handling,critical,71.43,23.13,25.17,5,2,3.6
+SCN-05,Social Media Account Hijacked,Q7a,8,incident_handling,high,67.34,11.57,29.25,5,2,3.4
+SCN-06,Router Security & Password Configuration,Q8h,10,cyber_hygiene,medium,65.31,23.81,27.89,5,2,3.2
+SCN-07,PINs Entered on Suspected Phishing Site,Q7c,13,incident_handling,critical,61.22,38.78,8.16,5,2,3.6
+SCN-08,Smart-ID / Banking OTP Code Mismatch,Q7d,16,incident_handling,critical,57.82,29.26,16.33,5,2,3.6
+SCN-09,Data Collected and Shared by Home Devices,Q9d,7,data_transparency,medium,68.03,19.73,29.93,5,2,3.2
+SCN-10,MFA Setup for Critical Accounts,Q8b,22,cyber_hygiene,low,42.18,11.57,22.45,5,2,3.0

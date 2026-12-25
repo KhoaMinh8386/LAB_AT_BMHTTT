@@ -1,0 +1,10 @@
+dataset,kiem_dinh,n1,n2,mean_1,mean_2,stat,p,"effect(rank-biserial, nam-nu)",huong_Sein_2026,ghi_chu
+Southampton,Tu hieu qua: Nam vs Nu (Mann-Whitney),396,397,4.198653198653199,3.8488664987405543,96622.5,1.8280480885280485e-08,0.229200061064041,Nam > Nu (nam bao cao tu tin cao hon),
+Southampton,Tu hieu qua: Chuyen gia vs Khong (Mann-Whitney),370,430,4.301801801801801,3.78062015503876,106017.5,2.7821803024389905e-16,0.33271527341294793,Dung Internet nhieu -> tu xu ly tot hon,
+Southampton,Tu hieu qua theo nhom tuoi (Kruskal-Wallis),800,,,,1.9116283057035135,0.5909495915538665,,Hinh chu U theo tuoi,"TB theo tuoi: 18-29=3.99, 30-49=4.06, 50-69=3.99, 70+=4.27"
+Southampton,Tu hieu qua ~ Y dinh ap dung (Spearman),800,,,,0.33709187022706344,1.0402572248783462e-22,,Tu hieu qua la bien du bao hanh vi (Sein tr.13),
+CyberSafe,nhan thuc (Q23): Nam vs Nu (Mann-Whitney),63,67,2.9523809523809526,2.955223880597015,2121.0,0.9619977431120933,0.004975124378109541,Nam > Nu,Chi so sanh Nam/Nu; 60% mau la 'Khac/Khong tiet lo'
+CyberSafe,tu tin (Q24): Nam vs Nu (Mann-Whitney),63,67,2.9523809523809526,2.8208955223880596,2229.0,0.5738758009048026,0.0561478322672353,Nam > Nu,Chi so sanh Nam/Nu; 60% mau la 'Khac/Khong tiet lo'
+CyberSafe,Gio online/ngay ~ kha nang nhan dien tin nhan lua dao (Q11) (Spearman),331,,,,0.30197182900541675,2.0887596022319803e-08,,Dung nhieu -> tu xu ly tot hon,
+CyberSafe,Gio online/ngay ~ tu tin (Q24) (Spearman),331,,,,0.26133804226848323,1.430726211088326e-06,,Dung nhieu -> tu xu ly tot hon,
+CyberSafe,Tu tin (Q24) theo nhom tuoi (Kruskal-Wallis),331,,,,28.05545309809309,3.535986148556143e-06,,Hinh chu U theo tuoi,"TB: 18-25=2.70, 26-30=3.21, 31-40=3.71, 41+=3.59"

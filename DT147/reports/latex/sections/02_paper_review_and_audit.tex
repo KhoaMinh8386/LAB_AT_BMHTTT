@@ -1,0 +1,62 @@
+\section{Tổng Quan Bài Báo Gốc và Kiểm Toán Tính Nhất Quán Dữ Liệu}
+\label{sec:paper_audit}
+
+\subsection{Phiếu Tái Lập Bài Báo Nền Tảng (Paper Card)}
+
+Nghiên cứu nền tảng được chọn để tái lập có chọn lọc và mở rộng là công trình của Sein, Sütterlin và Mällo (2026), xuất bản trên tạp chí \textit{Journal of Cybersecurity} \cite{sein2026cybersecurity}:
+\begin{itemize}
+    \item \textbf{Tiêu đề:} \textit{"Cybersecurity-related support needs and challenges incurred by informal support: a study among Estonian home users"} [p.1].
+    \item \textbf{Định danh DOI:} \texttt{10.1093/cybsec/tyag006}.
+    \item \textbf{Cỡ mẫu khảo sát:} $N=161$ người dùng gia đình tại Estonia tham gia khảo sát định lượng, trong đó $n=129$ người (80.12\%) có người hỗ trợ an ninh không chính thức và $n=32$ người (19.88\%) không có [p.5]. Có $n=147$ người hoàn thành toàn bộ bảng khảo sát 22 tình huống nhu cầu (Bảng 6) [p.8].
+    \item \textbf{Phỏng vấn định tính:} $N=10$ người tham gia phỏng vấn bán cấu trúc chuyên sâu về trải nghiệm hỗ trợ [p.4].
+    \item \textbf{Các câu hỏi nghiên cứu của bài báo gốc:}
+    \begin{itemize}
+        \item \textbf{RQ1:} Người dùng gia đình cần hỗ trợ an ninh mạng trong những tình huống nào? [p.2].
+        \item \textbf{RQ2:} Người dùng kỳ vọng những phẩm chất gì từ người hỗ trợ an ninh? [p.2].
+        \item \textbf{RQ3:} Các thách thức và khó khăn nảy sinh trong quá trình nhận hỗ trợ không chính thức là gì? [p.2].
+        \item \textbf{RQ4:} Các yếu tố nào thúc đẩy hoặc cản trở việc tìm kiếm hỗ trợ? [p.2].
+    \end{itemize}
+\end{itemize}
+
+\subsection{Kiểm Toán Tính Nhất Quán và Sai Lệch Nội Bộ của Bài Báo}
+
+Trong quá trình mã hóa tự động và kiểm định tính hợp lệ số học bằng script \texttt{src/dt147/data/validate\_paper\_tables.py}, nhóm nghiên cứu đã phát hiện một số điểm bất nhất nội bộ trong văn bản bài báo gốc. Thay vì sửa đổi ngầm hoặc bỏ qua, các điểm này được ghi nhận minh bạch và phân loại theo mức độ:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Kết quả kiểm toán dữ liệu Bảng 5 từ bài báo gốc Sein et al. (2026).}
+\label{tab:table5_audit}
+\begin{tabular}{llrrrrl}
+\hline
+\textbf{Biến nhân khẩu} & \textbf{Giá trị nhãn} & \textbf{Tần số $n$} & \textbf{Tỷ lệ in (\%)} & \textbf{Mẫu số} & \textbf{Tỷ lệ tính (\%)} & \textbf{Đánh giá kiểm toán} \\
+\hline
+\texttt{support\_sufficient} & \texttt{no} & 4 & 3.01 & 129 & 3.10 & \textbf{DISCREPANCY (likely\_typo)} \\
+\texttt{support\_sufficient} & \texttt{yes} & 95 & 73.64 & 129 & 73.64 & Khớp chính xác \\
+\texttt{support\_sufficient} & \texttt{maybe} & 30 & 23.27 & 129 & 23.26 & Lệch làm tròn (rounding) \\
+\texttt{age\_band} & \texttt{18-34} (in) & 6 & 3.73 & 161 & 3.73 & \textbf{DISCREPANCY (label\_typo)} \\
+\texttt{hours\_work\_school} & \texttt{up to 10h} & 6 & 3.72 & 161 & 3.73 & Lệch làm tròn (rounding) \\
+\texttt{education} & \texttt{primary} & 4 & 2.49 & 161 & 2.48 & Lệch làm tròn (rounding) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+    \item \textbf{Sai lệch tỷ lệ phần trăm (3.01\% so với 3.10\%):} Tại Bảng 5, biến \texttt{support\_sufficient} ghi nhận $n=4$ người trả lời "không đủ hỗ trợ" trên tổng mẫu số $N=129$. Tỷ lệ tính toán chính xác là $4/129 = 3.1008\% \approx 3.10\%$, trong khi bài báo in $3.01\%$ [p.6]. Đây là lỗi đánh máy (\textit{likely typographical error}) trong khâu dàn trang của tác giả.
+    \item \textbf{Nhãn nhóm tuổi "18-34":} Hàng đầu tiên của biến độ tuổi in nhãn "18-34" ($n=6, 3.73\%$), trong khi hàng tiếp theo in "25-34" ($n=44, 27.33\%$). Đối chiếu logic phân khoảng tuổi tiêu chuẩn (18--24, 25--34, 35--44...), nhóm nghiên cứu kết luận nhãn đúng theo ngữ cảnh là 18--24 tuổi. Hệ thống lưu trữ cả hai nhãn \texttt{label\_as\_printed="18-34"} và \texttt{label\_normalized="18-24"} cùng cờ cấu hình bật/tắt minh bạch.
+\end{enumerate}
+
+\subsection{Hạn Chế Thực Nghiệm của Bài Báo Gốc (L1--L9)}
+
+Dựa trên phiếu đánh giá bài báo [docs/limitations.md], 9 hạn chế phương pháp luận chính được ghi nhận:
+\begin{itemize}
+    \item \textbf{L1 (Mẫu thuận tiện, quy mô nhỏ):} Mẫu $N=161$ tại Estonia không mang tính đại diện ngẫu nhiên cho toàn bộ người dùng Internet quốc tế.
+    \item \textbf{L2 (Thiên lệch tự báo cáo):} Dữ liệu thu thập qua hồi ức và tự khai báo, có nguy cơ che giấu sai sót do xấu hổ hoặc trí nhớ không hoàn hảo.
+    \item \textbf{L3 (Đặc thù hạ tầng số Estonia):} Xã hội Estonia có tỷ lệ số hóa rất cao với Mobile-ID/Smart-ID, nhiều tình huống an ninh (Q7d, Q9b) gắn liền với hệ thống định danh số quốc gia này.
+    \item \textbf{L4 (Thiếu phân phối đồng thời):} Bài báo chỉ cung cấp phân phối biên (marginals) của từng biến nhân khẩu trong Bảng 5, không cung cấp ma trận đồng thời (joint distribution).
+    \item \textbf{L5 (Thiếu can thiệp thực nghiệm):} Bài báo dừng lại ở mức khảo sát thực trạng và khuyến nghị lý thuyết, chưa xây dựng hay kiểm chứng thực nghiệm cẩm nang can thiệp cụ thể.
+    \item \textbf{L6 (Mẫu số không đồng nhất):} Có sự biến thiên mẫu số giữa các phần: $N=161$ (nhân khẩu), $N=129$ (có caregiver), $N=32$ (không caregiver), $N=147$ (trả lời Bảng 6).
+    \item \textbf{L7 (Thiếu theo dõi dọc):} Chưa đánh giá được việc nhận hỗ trợ có giúp nâng cao kỹ năng an ninh mạng lâu dài hay tạo ra sự lệ thuộc vĩnh viễn.
+    \item \textbf{L8 (Thiên lệch người sống sót/tự chọn):} Người sẵn sàng tham gia khảo sát trực tuyến về an ninh mạng có xu hướng sở hữu kỹ năng số cao hơn mặt bằng chung.
+    \item \textbf{L9 (Thiên lệch góc nhìn một chiều):} Dữ liệu khảo sát chủ yếu phản ánh góc nhìn của người nhận hỗ trợ (help-seeker), chưa đối chiếu chéo với nhật ký của người chăm sóc (caregiver).
+\end{itemize}

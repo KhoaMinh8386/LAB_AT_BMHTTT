@@ -1,0 +1,28 @@
+\section{Quản Lý Dữ Liệu, Manifest và Tính Toàn Vẹn Không Rò Rỉ}
+\label{sec:manifest}
+
+\subsection{Cấu Trúc Tệp Manifest và Nguồn Gốc Dữ Liệu}
+
+Để đảm bảo tính lặp lại độc lập và truy xuất nguồn gốc dữ liệu theo tiêu chuẩn FAIR (Findable, Accessible, Interoperable, Reusable), dự án triển khai tệp kê khai toàn vẹn dữ liệu \texttt{data/MANIFEST.json}. Mỗi tệp dữ liệu trong kho lưu trữ đều được gán nhãn siêu dữ liệu chi tiết:
+
+\begin{itemize}
+    \item \textbf{Định danh nguồn gốc (\texttt{data\_origin}):} Phân loại minh bạch giữa \texttt{paper\_aggregate} (dữ liệu thống kê tổng hợp trích xuất trực tiếp từ bài báo gốc), \texttt{public\_doc} (tài liệu tiêu chuẩn mở), và \texttt{synthetic} (dữ liệu mô phỏng do thuật toán sinh).
+    \item \textbf{Mã băm SHA-256:} Kiểm toán tính toàn vẹn tệp tin bằng mã băm mật mã học SHA-256, ngăn chặn việc sửa đổi ngầm dữ liệu khảo sát.
+    \item \textbf{Giấy phép và Bản quyền:} Ghi nhận giấy phép Creative Commons Attribution (CC-BY 4.0) đối với các bảng trích xuất từ Sein et al. (2026) theo chính sách Open Access của Oxford University Press.
+\end{itemize}
+
+\subsection{Phân Chia Tập Dữ Liệu Không Rò Rỉ (Leak-free Group Split)}
+
+Trong nghiên cứu tương tác người-máy và khoa học dữ liệu, việc rò rỉ thông tin cá nhân (\textit{data leakage}) giữa tập thiết kế cẩm nang và tập đánh giá thực nghiệm là nguy cơ phổ biến làm thổi phồng hiệu quả can thiệp. Dự án DT147 triển khai quy tắc phân chia nhóm chặt chẽ (\textit{Group Split by Persona ID}):
+\begin{enumerate}
+    \item \textbf{Ngăn ngừa rò rỉ danh tính:} Tập kịch bản và personas sử dụng để \textit{thiết kế} cẩm nang hoàn toàn độc lập với tập kịch bản và personas sử dụng để \textit{đánh giá} hiệu năng.
+    \item \textbf{Kiểm định tự động chống rò rỉ:} Script \texttt{src/dt147/data/split.py} và unit test \texttt{test\_leakage\_detector\_raises\_error} chủ động kiểm tra giao thoa giữa các tập ID. Nếu phát hiện bất kỳ ID nào xuất hiện đồng thời trong cả hai tập, quy trình CI sẽ lập tức báo lỗi và dừng toàn bộ pipeline.
+\end{enumerate}
+
+\subsection{Lọc Trùng Lặp Dữ Liệu (Deduplication)}
+
+Quy trình chuẩn hóa dữ liệu (\texttt{src/dt147/data/dedup.py}) loại bỏ trùng lặp ở hai cấp độ:
+\begin{itemize}
+    \item \textbf{Trùng lặp chính xác (Exact Hash Match):} Tính mã băm SHA-256 trên văn bản đã được chuẩn hóa chữ thường, xóa khoảng trắng thừa và dấu câu.
+    \item \textbf{Trùng lặp gần (Near-duplicate via Jaccard/MinHash):} Phân tách n-grams từ vựng và tính hệ số tương đồng Jaccard. Các văn bản có $J \ge 0.85$ được đánh dấu để hợp nhất, tránh làm sai lệch phân phối tần suất của các phản hồi định tính.
+\end{itemize}

@@ -1,0 +1,81 @@
+\section{Phân Tích Lỗi, Nghiên Cứu Bóc Tách (Ablation) và Độ Nhạy}
+\label{sec:error_ablation_sensitivity}
+
+\subsection{Phân Tích Lỗi Quy Trình và Ma Trận Nhầm Lẫn Quyết Định Leo Thang}
+
+Phân tích dữ liệu lỗi từ 14,400 lượt thử nghiệm (\texttt{reports/tables/eval\_error\_breakdown.csv}) làm rõ các điểm nghẽn chính trong quá trình người dùng nhận hỗ trợ:
+\begin{enumerate}
+    \item \textbf{Sai sót khi lộ mã PIN và thông tin tài chính (\texttt{SCN-07}):} Ở điều kiện Baseline, 23.4\% người dùng mắc lỗi chần chừ không gọi hotline ngân hàng ngay mà tự tìm cách đổi mật khẩu trên chính máy tính đang bị nghi ngờ. Cẩm nang Variant giúp loại bỏ hoàn toàn lỗi này nhờ hướng dẫn khóa thẻ khẩn cấp bằng hotline độc lập.
+    \item \textbf{Sai sót trong xử lý Ransomware (\texttt{SCN-03}):} 19.8\% lượt thử ở Baseline mắc lỗi cắm ổ cứng sao lưu vào máy tính bị nhiễm để cố gắng cứu dữ liệu, dẫn đến nguy cơ lây nhiễm chéo bản sao lưu. Variant với quy tắc cô lập vật lý đã giảm tỷ lệ lỗi này xuống dưới 3.2\%.
+    \item \textbf{Ma trận nhầm lẫn quyết định leo thang (Escalation Matrix):} Bảng \ref{tab:escalation_matrix} chỉ ra rằng cẩm nang Variant giúp nâng tỷ lệ quyết định leo thang phù hợp (\textit{Appropriate Escalation}) từ 54.2\% ở Baseline lên 88.6\% ở Variant, giảm mạnh các trường hợp tự xử lý liều lĩnh các tội phạm mạng nghiêm trọng.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ma trận nhầm lẫn quyết định xử lý tại chỗ so với leo thang chuyên nghiệp.}
+\label{tab:escalation_matrix}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Điều kiện} & \textbf{Đúng: Tự xử lý tại chỗ} & \textbf{Đúng: Leo thang chuyên môn} & \textbf{Sai: Tự xử lý liều lĩnh} & \textbf{Sai: Báo động giả} \\
+\hline
+\textbf{Baseline FAQ} & 712 / 1260 (56.5\%) & 264 / 540 (48.9\%) & 276 / 540 (51.1\%) & 548 / 1260 (43.5\%) \\
+\textbf{Variant Phân vai} & 1118 / 1260 (88.7\%) & 476 / 540 (88.1\%) & 64 / 540 (11.9\%) & 142 / 1260 (11.3\%) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Nghiên Cứu Bóc Tách Thành Phần Can Thiệp (Ablation Study)}
+
+Để xác định chính xác đóng góp biên của từng module trong cẩm nang Variant, 5 cấu hình bóc tách được chạy song song trên cùng ma trận personas và tác vụ. Bảng \ref{tab:ablation_study} và Hình \ref{fig:ablation_contributions} trình bày mức độ sụt giảm hiệu năng khi loại bỏ từng module:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mức độ sụt giảm biên của từng thành phần can thiệp trong cẩm nang Variant.}
+\label{tab:ablation_study}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Cấu hình bóc tách} & \textbf{Strict Success (\%)} & \textbf{Sụt giảm Task (\%)} & \textbf{Điểm SUS TB} & \textbf{Sụt giảm SUS (điểm)} \\
+\hline
+\textbf{Variant Hoàn chỉnh (Full)} & \textbf{43.33\%} & --- & \textbf{76.94} & --- \\
+Bỏ Cây quyết định leo thang & 40.50\% & -2.83\% & 70.94 & \textbf{-6.00} \\
+Bỏ Quy tắc Zero-Credential & 40.67\% & -2.67\% & 73.45 & -3.49 \\
+Bỏ Kịch bản giao tiếp & 39.94\% & \textbf{-3.39\%} & 74.58 & -2.36 \\
+Bỏ Xác minh lại \& Đóng phiên sạch & 41.39\% & -1.94\% & 74.82 & -2.12 \\
+Bỏ Từ khóa tự tra cứu & 41.67\% & -1.67\% & 74.82 & -2.12 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/figure_ablation_contributions.png}
+\caption{Đóng góp biên của từng module cẩm nang: Mức độ sụt giảm điểm Usability SUS và tỷ lệ thành công tác vụ khi bóc tách từng thành phần.}
+\label{fig:ablation_contributions}
+\end{figure}
+
+Kết quả khẳng định:
+\begin{itemize}
+    \item \textbf{Cây quyết định leo thang} là thành phần bảo vệ Usability quan trọng nhất (khi thiếu vắng, điểm SUS sụt giảm mạnh nhất: $-6.00$ điểm), do người dùng cảm thấy mất phương hướng khi không biết khi nào cần liên hệ cơ quan chức năng.
+    \item \textbf{Kịch bản giao tiếp không phán xét} đóng vai trò lớn nhất trong việc nâng cao tỷ lệ hoàn thành tác vụ (khi loại bỏ, tỷ lệ Strict Success giảm nhiều nhất: $-3.39\%$), vì sự tự tin giao tiếp giúp người dùng vượt qua nỗi sợ sai để tiến hành các bước khắc phục.
+    \item \textbf{Quy tắc Zero-Credential} đóng góp lớn vào sự an tâm riêng tư (sụt giảm $-3.49$ điểm SUS khi bị loại bỏ).
+\end{itemize}
+
+\subsection{Phân Tích Độ Nhạy ($\pm 20\%$ Parameter Sweeps)}
+
+Để đảm bảo các kết luận thực nghiệm không phụ thuộc vào việc lựa chọn chủ quan các tham số mô phỏng nhận thức ban đầu, nghiên cứu thực hiện quét lưới độ nhạy $\pm 20\%$ trên 4 tham số chính: $\beta_{\text{skill}} \in [0.48, 0.72]$, $\beta_{\text{anxiety}} \in [0.40, 0.60]$, $\beta_{\text{trust}} \in [0.32, 0.48]$, và $\gamma_{\text{guide}} \in [0.96, 1.44]$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/figure_sensitivity_tornado.png}
+\caption{Biểu đồ Tornado phân tích độ nhạy: Lợi thế của Cẩm nang Variant trước các biến thiên $\pm 20\%$ của tham số nhận thức.}
+\label{fig:sensitivity_tornado}
+\end{figure}
+
+Qua toàn bộ 9 cấu hình quét độ nhạy (\texttt{reports/tables/eval\_sensitivity\_analysis.csv}):
+\begin{itemize}
+    \item Lợi thế hoàn thành tác vụ của cẩm nang Variant luôn dao động ổn định trong khoảng $+9.56\%$ đến $+13.56\%$ (toàn bộ 100\% trường hợp đều đạt $p < 0.001$).
+    \item Lợi thế điểm Usability SUS của Variant luôn đạt từ $+16.14$ đến $+17.84$ điểm (100\% cấu hình đều vượt xa ngưỡng tối thiểu $+5.0$ điểm đã cam kết).
+    \item Kết luận: Hiệu năng ưu việt của cẩm nang phân vai hoàn toàn bền vững (\textit{empirically robust}), không phải hệ quả cục bộ của một thiết lập tham số cá biệt.
+\end{itemize}

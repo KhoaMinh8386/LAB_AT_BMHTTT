@@ -1,0 +1,37 @@
+question_id,section,rq_as_printed,rq_as_used_in_results,has_scenario,scenario_ids
+Q1,Introduction. Demographics.,Profiling,Profiling,False,NONE
+Q2,Introduction. Demographics.,Profiling,Profiling,False,NONE
+Q3,Introduction. Demographics.,Profiling,Profiling,False,NONE
+Q4,Introduction. Demographics.,Profiling,Profiling,False,NONE
+Q5,Introduction. Demographics.,Profiling,Profiling,False,NONE
+Q6,Introduction. Demographics.,Profiling,Profiling,False,NONE
+Q13,Introduction. Demographics.,Profiling,Profiling,False,NONE
+Q17,Introduction. Demographics.,Profiling,Profiling,False,NONE
+Q7,Asking help in situations of: a) cyber events and incidents,RQ1,RQ1,True,SCN-03;SCN-04;SCN-05;SCN-07;SCN-08
+Q10,Asking help in situations of: a) cyber events and incidents,RQ1,RQ1,False,NONE
+Q8,b) cyber hygiene and situational awareness,RQ1,RQ1,True,SCN-01;SCN-02;SCN-06;SCN-10
+Q10,b) cyber hygiene and situational awareness,RQ1,RQ1,False,NONE
+Q9,d) transparency of personal data usage,RQ1,RQ1,True,SCN-09
+Q10,d) transparency of personal data usage,RQ1,RQ1,False,NONE
+Q27,Awareness of recommendations,RQ1,RQ1,False,NONE
+Q28,Awareness of recommendations,RQ1,RQ1,False,NONE
+Q11,Characteristics of cybersecurity related support: a) desired,RQ2,RQ2,False,NONE
+Q12,Characteristics of cybersecurity related support: a) desired,RQ2,RQ2,False,NONE
+Q14,Characteristics of cybersecurity related support: a) desired,RQ2,RQ2,False,NONE
+Q17,Characteristics of cybersecurity related support: a) desired,RQ2,RQ2,False,NONE
+Q13,b) actual,RQ3,RQ3,False,NONE
+Q15,b) actual,RQ3,RQ3,False,NONE
+Q16,b) actual,RQ3,RQ3,False,NONE
+Q17,b) actual,RQ3,RQ3,False,NONE
+Q18,b) actual,RQ3,RQ3,False,NONE
+Q19,b) actual,RQ3,RQ3,False,NONE
+Q20,b) actual,RQ3,RQ3,False,NONE
+Q17,Risky situations from informal cybersecurity support: a) already happened,RQ4,RQ3,False,NONE
+Q21,Risky situations from informal cybersecurity support: a) already happened,RQ4,RQ3,False,NONE
+Q22,Risky situations from informal cybersecurity support: a) already happened,RQ4,RQ3,False,NONE
+Q24,Risky situations from informal cybersecurity support: a) already happened,RQ4,RQ3,False,NONE
+Q26,Risky situations from informal cybersecurity support: a) already happened,RQ4,RQ3,False,NONE
+Q23,b) likely to happen,RQ4,RQ3,False,NONE
+Q24,b) likely to happen,RQ4,RQ3,False,NONE
+Q27,Awareness of 6 recommendations,RQ1,RQ1,False,NONE
+Q28,Awareness of 6 recommendations,RQ1,RQ1,False,NONE

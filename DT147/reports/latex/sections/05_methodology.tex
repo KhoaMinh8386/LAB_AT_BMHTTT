@@ -1,0 +1,49 @@
+\section{Phương Pháp: Cẩm Nang Can Thiệp, Mô Hình Nhận Thức và Phân Tích Định Tính}
+\label{sec:methodology}
+
+\subsection{Thiết Kế Cẩm Nang: Baseline vs Role-Aware Guide}
+
+Nhằm kiểm chứng tác động can thiệp, nghiên cứu so sánh hai điều kiện cẩm nang chính và một điều kiện kiểm soát rỗng (Null control):
+
+\begin{enumerate}
+    \item \textbf{Cẩm nang Đối chứng (Baseline FAQ Guide):} Mô phỏng dạng tài liệu hướng dẫn an ninh mạng phổ biến hiện nay: văn bản tĩnh, cấu trúc dạng hỏi-đáp (FAQ) chung chung, không phân biệt vai trò giữa người hỗ trợ và người nhận, dùng nhiều thuật ngữ chuyên môn phức tạp (Registry keys, svchost, Safe Mode), không có kịch bản tâm lý giảm lo âu. Điểm chất lượng nhận thức gán mức cơ sở: $Q_{\text{baseline}} = 0.10$.
+    \item \textbf{Cẩm nang Phân vai Đề xuất (Role-Aware Guide Variant):} Được cấu trúc hóa dựa trên chính các phát hiện thực nghiệm của Sein et al. (2026), bao gồm 5 module thành phần:
+    \begin{itemize}
+        \item \textbf{Module 1: Quy tắc Zero-Credential Sharing:} Nghiêm cấm tuyệt đối việc đọc to, nhắn tin hoặc chuyển giao mật khẩu chính, mã PIN ngân hàng, mã Smart-ID/OTP cho người hỗ trợ. Trực tiếp giải quyết nguy cơ 18.61\% người dùng chia sẻ PIN (Q22d) và 10\% giao toàn quyền điều khiển thiết bị (Q22e).
+        \item \textbf{Module 2: Kịch bản giao tiếp không phán xét (Communication Scripts):} Cung cấp các mẫu câu mở lời đồng cảm cho người hỗ trợ và câu hỏi rõ ràng cho người nhận, xóa bỏ rào cản tâm lý khiến 33\% người dùng né tránh tìm kiếm sự giúp đỡ do sợ phiền hoặc xấu hổ (Q20).
+        \item \textbf{Module 3: Cây quyết định Tự xử lý vs Leo thang (Escalation Decision Tree):} Sơ đồ luồng logic giúp người dùng phân loại nhanh: khi nào có thể xử lý an toàn tại chỗ và khi nào bắt buộc phải leo thang khẩn cấp (gọi hotline ngân hàng khóa thẻ, báo cáo CERT hoặc cơ quan công an).
+        \item \textbf{Module 4: Từ khóa tra cứu tự lập (Self-Reliance Keywords):} Khuyến khích nguyên tắc "Hands-off" (người hỗ trợ chỉ hướng dẫn bằng lời, không giật chuột/bàn phím), cung cấp từ khóa chính xác để người nhận tự tìm kiếm và nâng cao kỹ năng độc lập.
+        \item \textbf{Module 5: Xác minh lại sau hỗ trợ & Đóng phiên sạch (Clean Exit):} Quy trình kiểm tra thu hồi các phiên chia sẻ màn hình từ xa, đổi mật khẩu tạm thời thành mật khẩu chính thức và kiểm tra email khôi phục.
+    \end{itemize}
+    Điểm chất lượng cẩm nang tính theo công thức bóc tách:
+    \[
+    Q_{\text{variant}} = 0.10 + 0.05 \times (\text{số lượng module kích hoạt}) \in [0.10, 0.35]
+    \]
+    \item \textbf{Biến thể kiểm soát rỗng (Null Variant):} Cấu hình cẩm nang giữ nguyên hình thức nhưng không kích hoạt tính năng hỗ trợ, có $Q_{\text{null}} = 0.10$, dùng làm cổng kiểm soát (gatekeeper) chứng minh hiệu ứng quan sát được không phải do nhiễu ngẫu nhiên.
+\end{enumerate}
+
+\subsection{Mô Hình Đại Lý Nhận Thức (Cognitive Agent Simulation)}
+
+Hành vi thực hiện tác vụ của người dùng được mô hình hóa toán học thông qua đại lý nhận thức (Cognitive Agent) trong \texttt{src/dt147/simulation/agent.py}. Xác suất một persona $i$ thực hiện thành công bước tác vụ $j$ trong kịch bản $k$ dưới sự trợ giúp của cẩm nang $g$ tuân theo hàm Sigmoid chuẩn hóa:
+\begin{equation}
+P(\text{success}_{i,j,k,g}) = \sigma \Big( \beta_0 + \beta_{\text{skill}} \cdot \text{Skill}_i - \beta_{\text{anxiety}} \cdot \text{Anxiety}_i + \beta_{\text{trust}} \cdot \text{Trust}_i + \gamma_{\text{guide}} \cdot Q_{g} - \delta_{k,j} \Big)
+\label{eq:sigmoid_cognitive}
+\end{equation}
+trong đó $\sigma(z) = \frac{1}{1 + e^{-z}}$, $\text{Skill}_i \in [1, 5]$ là trình độ kỹ năng số, $\text{Anxiety}_i \in [0, 1]$ là mức độ lo âu an ninh mạng, $\text{Trust}_i \in [0, 1]$ là mức độ tin tưởng vào người hỗ trợ, $Q_g \in [0.10, 0.35]$ là chất lượng cẩm nang, và $\delta_{k,j}$ là độ khó của bước tác vụ. Các hệ số mặc định ban đầu ($\beta_{\text{skill}}=0.6, \beta_{\text{anxiety}}=0.5, \beta_{\text{trust}}=0.4, \gamma_{\text{guide}}=1.2$) được cố định trước và kiểm tra độ nhạy $\pm 20\%$ trong Phần \ref{sec:error_ablation_sensitivity}.
+
+\subsection{Mô Hình Hóa Thang Đo Usability Chuẩn Hóa (Simulated SUS)}
+
+Điểm System Usability Scale (SUS) được sinh theo mô hình toán học phản ánh trực tiếp trải nghiệm thực hiện tác vụ (tỷ lệ lỗi, thời gian hoàn thành, chất lượng cẩm nang và nhiễu ngẫu nhiên chuẩn hóa). SUS được tính toán nghiêm ngặt theo đúng công thức gốc của John Brooke (1996) \cite{brooke1996sus}:
+\begin{equation}
+\text{SUS Score} = 2.5 \times \left( \sum_{i \in \{1,3,5,7,9\}} (R_i - 1) + \sum_{j \in \{2,4,6,8,10\}} (5 - R_j) \right)
+\label{eq:sus_formula}
+\end{equation}
+trong đó $R_k \in \{1, 2, 3, 4, 5\}$ là phản hồi trên thang đo Likert 5 mức độ. Điểm số kết quả đảm bảo nằm trọn vẹn trong khoảng $[0, 100]$ (đã được kiểm chứng bằng property-based testing qua thư viện \texttt{hypothesis}).
+
+\subsection{Phân Tích Bão Hòa Chủ Đề Định Tính (Thematic Saturation)}
+
+Để đánh giá tính đại diện của các chủ đề định tính nảy sinh từ các cuộc phỏng vấn hỗ trợ, nhóm nghiên cứu xây dựng bộ sinh văn bản phỏng vấn bán cấu trúc dựa trên cấu trúc Bảng 2 và Bảng 3 của bài báo gốc.
+\begin{itemize}
+    \item \textbf{Độ đồng thuận liên mã hóa (Inter-coder Reliability):} Áp dụng hai bộ mã hóa độc lập (một bộ dựa trên từ khóa ngữ nghĩa và một bộ dựa trên biểu diễn vector TF-IDF/embeddings). Độ đồng thuận đo bằng chỉ số Cohen's Kappa $\kappa$ \cite{cohen1960coefficient}.
+    \item \textbf{Đường cong bão hòa chủ đề (Saturation Curve):} Thực hiện xáo trộn ngẫu nhiên thứ tự các bản phỏng vấn theo phương pháp Monte Carlo với 1,000 lần lặp độc lập trên 3 hạt giống ngẫu nhiên $\{13, 42, 2026\}$. Điểm bão hòa được xác định khi đạt $\ge 95\%$ tổng số mã đã biết và tốc độ xuất hiện mã mới $\le 1$ mã trong 3 cuộc phỏng vấn liên tiếp.
+\end{itemize}

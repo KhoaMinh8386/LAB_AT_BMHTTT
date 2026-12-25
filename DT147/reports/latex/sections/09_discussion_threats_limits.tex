@@ -1,0 +1,40 @@
+\section{Thảo Luận, Đe Dọa Tính Hợp Lệ và Giới Hạn Chuyển Giao}
+\label{sec:discussion}
+
+\subsection{Bàn Luận Về Hiệu Quả Can Thiệp của Mô Hình Phân Vai}
+
+Kết quả thực nghiệm trên 14,400 lượt thử nghiệm khẳng định rằng việc tái cấu trúc cẩm nang hỗ trợ an ninh mạng theo mô hình phân vai (\textit{role-aware support}) mang lại lợi ích kép: vừa nâng cao tỷ lệ giải quyết thành công các tình huống sự cố phức tạp ($+11.56\%$), vừa cải thiện đáng kể mức độ hài lòng và giảm bớt căng thẳng của người dùng ($+16.99$ điểm SUS). 
+
+Phát hiện này cung cấp bằng chứng thực nghiệm giải quyết trực tiếp bài toán do Sein et al. (2026) đặt ra: \textit{"Làm thế nào để phát huy sức mạnh của mạng lưới hỗ trợ không chính thức trong gia đình mà không làm trầm trọng thêm các rủi ro an ninh và áp lực tâm lý?"} [p.11]. Bằng việc cung cấp kịch bản giao tiếp không phán xét, cẩm nang hóa giải nỗi sợ bị đánh giá là kém cỏi---vốn là nguyên nhân hàng đầu khiến 33\% người dùng trong khảo sát gốc né tránh tìm kiếm sự giúp đỡ. Đồng thời, quy tắc Zero-Credential thiết lập một "ranh giới an toàn" tự nhiên giữa hai bên, giúp người nhận giữ được quyền kiểm soát thông tin xác thực cá nhân mà không làm sứt mẻ mối quan hệ gia đình.
+
+\subsection{Phân Tích Tính Vòng Tròn (Circularity) và Tính Trung Thực Của Dữ Liệu Mô Phỏng}
+
+Một nguyên tắc bất biến của dự án DT147 là \textbf{tính trung thực về bản chất dữ liệu (Synthetic Honesty)}:
+\begin{enumerate}
+    \item \textbf{Thừa nhận tính vòng tròn của mô hình mô phỏng:} Kết quả vượt trội của cẩm nang Variant (H1, H2) là hệ quả logic có điều kiện bắt nguồn từ các giả định trong phương trình nhận thức (\ref{eq:sigmoid_cognitive}). Do tham số chất lượng cẩm nang $Q_{\text{variant}} = 0.35 > Q_{\text{baseline}} = 0.10$, mô hình toán học tất yếu tạo ra xác suất thành công cao hơn.
+    \item \textbf{Giá trị khoa học của mô phỏng:} Mặc dù không thể thay thế cho thử nghiệm lâm sàng trên người thật, mô hình mô phỏng nhận thức có kiểm soát đóng vai trò là một \textit{"phòng thí nghiệm giả định"} (in-silico stress test), cho phép:
+    \begin{itemize}
+        \item Khảo sát không gian trạng thái đa phân tầng (60 personas $\times$ 10 kịch bản) với chi phí gần như bằng không trước khi triển khai pilot thực tế.
+        \item Phân tích bóc tách (ablation) để xác định module nào có ảnh hưởng lớn nhất nhằm tối ưu hóa thiết kế giao diện.
+        \item Kiểm tra độ nhạy để chứng minh tính ổn định của mô hình trước các giả định tiên nghiệm khác nhau.
+    \end{itemize}
+    \item \textbf{Cam kết dán nhãn:} Toàn bộ bảng dữ liệu, tệp tin parquet và kết quả xuất ra đều được gắn cờ \texttt{data\_origin="synthetic"} để tránh bất kỳ sự ngộ nhận nào rằng đây là dữ liệu đo trên người sinh học.
+\end{enumerate}
+
+\subsection{Các Đe Dọa Đối Với Tính Hợp Lệ (Threats to Validity)}
+
+\begin{itemize}
+    \item \textbf{Tính hợp lệ nội tại (Internal Validity):} Nguy cơ rò rỉ thông tin hoặc sai số công cụ được kiểm soát chặt chẽ bằng quy trình phân chia theo nhóm (\texttt{split.py}), hạt giống ngẫu nhiên cố định, và kiểm tra tính nhất quán toán học.
+    \item \textbf{Tính hợp lệ cấu trúc (Construct Validity):} Việc đo lường Usability thông qua công thức chuẩn hóa 10 câu của Brooke (1996) và định nghĩa thành công nghiêm ngặt (Strict Success: hoàn thành 100\% các bước và không mắc lỗi) đảm bảo tính tương thích cao với các nghiên cứu HCI/Usable Security quốc tế.
+    \item \textbf{Tính hợp lệ kết luận thống kê (Statistical Conclusion Validity):} Áp dụng các kiểm định phi tham số cặp đôi (McNemar hiệu chỉnh Edwards cho dữ liệu nhị phân lặp, Wilcoxon cho dữ liệu thứ bậc SUS), tính toán khoảng tin cậy Bootstrap 95\% CI với 2,000 lần lấy mẫu lại, và hiệu chỉnh Holm-Bonferroni cho toàn bộ 10 kịch bản.
+\end{itemize}
+
+\subsection{Giới Hạn Khi Chuyển Giao Mô Hình Từ Estonia Sang Việt Nam}
+
+Nghiên cứu gốc của Sein et al. (2026) được thực hiện tại Estonia---quốc gia có nền tảng xã hội số tiên tiến bậc nhất châu Âu. Khi ngoại suy hoặc chuyển giao các khuyến nghị này sang bối cảnh người dùng gia đình tại Việt Nam, cần lưu ý các điểm khác biệt then chốt:
+
+\begin{enumerate}
+    \item \textbf{Hạ tầng định danh và ngân hàng số:} Estonia sử dụng thẻ căn cước gắn chip và hệ thống Smart-ID/Mobile-ID tập trung cấp quốc gia. Tại Việt Nam, người dùng sử dụng ứng dụng VNeID (định danh điện tử) và các ứng dụng ngân hàng thương mại riêng lẻ với cơ chế xác thực OTP qua SMS hoặc Soft OTP trong ứng dụng. Kịch bản \texttt{SCN-08} đã được điều chỉnh để phản ánh đúng thực tế mã OTP ngân hàng tại Việt Nam.
+    \item \textbf{Rào cản văn hóa gia đình Á Đông:} Cấu trúc gia đình đa thế hệ tại Việt Nam có tính thứ bậc cao. Người lớn tuổi thường ngần ngại hỏi con cháu vì sợ mất thể diện, trong khi người trẻ tuổi có xu hướng "làm hộ cho nhanh" bằng cách cầm thẳng điện thoại/máy tính của bố mẹ thay vì kiên nhẫn hướng dẫn. Do đó, kịch bản giao tiếp không phán xét và nguyên tắc Hands-off cần được địa phương hóa sâu sắc hơn để phù hợp với chuẩn mực ứng xử gia đình truyền thống.
+    \item \textbf{Nhận thức về an toàn thông tin cá nhân:} Thói quen chia sẻ mật khẩu Wi-Fi, dùng chung tài khoản mạng xã hội hoặc nhờ người lạ chuyển tiền hộ vẫn còn phổ biến tại Việt Nam. Việc thực thi quy tắc Zero-Credential đòi hỏi các chiến dịch truyền thông cộng đồng liên tục và gần gũi.
+\end{enumerate}

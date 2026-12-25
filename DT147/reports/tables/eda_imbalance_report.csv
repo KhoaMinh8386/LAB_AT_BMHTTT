@@ -1,0 +1,7 @@
+variable,category,paper_n,paper_pct,is_rare_category,synthetic_count_n60,stratified_oversampling_status
+gender,other,2,1.24,True,1,guaranteed_min_1
+gender,prefer not to disclose,3,1.86,True,3,guaranteed_min_1
+education,primary school 9 yrs,1,0.62,True,1,guaranteed_min_1
+education,prefer not to disclose,2,1.24,True,2,guaranteed_min_1
+socioeconomic,recruit,4,2.49,True,1,guaranteed_min_1
+socioeconomic,housewife/husband,5,3.1,True,2,guaranteed_min_1

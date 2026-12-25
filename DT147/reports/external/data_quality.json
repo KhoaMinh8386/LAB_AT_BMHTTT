@@ -1,0 +1,19 @@
+{
+  "cybersafe_audit": {
+    "quality_label": "suspect",
+    "role": "sensitivity_only",
+    "raw_vs_clean_diff_cells": 0,
+    "total_cells_compared": 9550,
+    "missing_cells": 0,
+    "duplicate_rows": 0,
+    "gender_other_or_prefer_not_to_say_pct": 60.21,
+    "below_18_count": 51,
+    "below_18_pct": 13.35,
+    "behavioral_pairs_count": 136,
+    "behavioral_pairs_positive_pct": 59.56,
+    "behavioral_pairs_mean_spearman_rho": 0.0477,
+    "guessable_vs_different_pwd_rho": 0.2693,
+    "pwd_manager_vs_2fa_chi2_p": 0.9797,
+    "awareness_q23_vs_2fa_rho": -0.1134
+  }
+}

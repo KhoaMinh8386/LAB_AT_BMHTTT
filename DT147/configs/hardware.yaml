@@ -1,0 +1,7 @@
+hardware:
+  target_device: "local"
+  log_system_metrics: true
+  resource_monitoring_interval_sec: 1.0
+  limits:
+    max_memory_gb: 16
+    max_execution_time_sec_per_run: 300

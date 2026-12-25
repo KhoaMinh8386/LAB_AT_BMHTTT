@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DT147: Slide Thuyết Trình — Hỗ Trợ An Ninh Mạng Không Chính Thức</title>
+  <style>
+    :root {
+      --bg-canvas: #f0f4f9;
+      --bg-slide: #ffffff;
+      --bg-card: #f8fafd;
+      --text-main: #1f1f1f;
+      --text-muted: #5f6368;
+      --accent: #0b57d0;
+      --accent-cyan: #0b57d0;
+      --accent-green: #137333;
+      --accent-rose: #b3261e;
+      --border: #dadce0;
+      --border-hairline: #e8eaed;
+      --font-google: "Google Sans", "Product Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-google);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .header-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08);
+    }
+    .brand-tag {
+      font-weight: 700;
+      color: #0b57d0;
+      font-family: var(--font-google);
+    }
+    .slide-viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .slide-frame {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-slide);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(60, 64, 67, 0.12);
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .slide-content h1 {
+      font-family: var(--font-google);
+      font-size: 1.85rem;
+      color: #0b57d0;
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    .slide-content h2 {
+      font-family: var(--font-google);
+      font-size: 1.15rem;
+      color: #5f6368;
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+    .slide-body {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #1f1f1f;
+    }
+    .slide-body ul {
+      padding-left: 1.5rem;
+      margin: 0.75rem 0;
+    }
+    .slide-body li {
+      margin-bottom: 0.5rem;
+    }
+    .slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.88rem;
+    }
+    .slide-table th, .slide-table td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+    }
+    .slide-table th {
+      background-color: #f1f3f4;
+      color: #0b57d0;
+      font-weight: 600;
+    }
+    .slide-table tr:nth-child(even) {
+      background-color: #f8fafd;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      margin-top: auto;
+    }
+    .controls-bar {
+      background-color: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 -1px 3px rgba(60, 64, 67, 0.05);
+    }
+    .btn {
+      background-color: #f1f3f4;
+      border: 1px solid var(--border);
+      color: #1f1f1f;
+      padding: 0.5rem 1.25rem;
+      border-radius: 9999px;
+      font-family: var(--font-google);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover:not(:disabled) {
+      background-color: #0b57d0;
+      border-color: #0b57d0;
+      color: #ffffff;
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .counter {
+      font-weight: 600;
+      color: #0b57d0;
+      font-family: var(--font-google);
+    }
+    .tag-green { color: #137333; font-weight: 700; }
+    .tag-rose { color: #b3261e; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <span class="brand-tag">DT147: Cybersecurity Caregiving — Slide Thuyết Trình</span>
+    <span>Điều hướng: Phím Mũi Tên ← / → hoặc Nút Bấm</span>
+    <span>100% Offline Standalone</span>
+  </div>
+
+  <div class="slide-viewport">
+    <div class="slide-frame">
+      <div class="slide-content" id="slide-content">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="slide-footer">
+        <span>Tái lập và mở rộng từ Sein et al. (2026), Journal of Cybersecurity, 12(1), tyag006</span>
+        <span id="slide-number-display">Trang 1 / 15</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-bar">
+    <button class="btn" id="btn-prev">← Trang Trước (Left)</button>
+    <span class="counter" id="counter-display">Slide 1 of 15</span>
+    <button class="btn" id="btn-next">Trang Kế Tiếp (Right) →</button>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        title: "DT147: Đánh Giá Hỗ Trợ An Ninh Mạng Không Chính Thức Cho Người Dùng Gia Đình",
+        subtitle: "Tái Lập Có Chọn Lọc và Mở Rộng Can Thiệp Cẩm Nang Phân Vai Từ Nghiên Cứu Của Sein et al. (2026)",
+        content: `
+          <div style="margin-top: 1.5rem;">
+            <p><strong>Nhóm Nghiên Cứu Đề Tài DT147</strong> — Phòng Thí Nghiệm HCI & Usable Security (Tháng 10/2026)</p>
+            <ul style="margin-top: 1rem;">
+              <li><strong>Bài báo nền tảng:</strong> Sein, Sütterlin, Mällo (2026), <em>Journal of Cybersecurity</em>, 12(1), tyag006.</li>
+              <li><strong>Cam kết phương pháp luận:</strong> 100% Offline execution, Zero-PII, Dữ liệu mô phỏng gắn nhãn <code>synthetic</code>.</li>
+              <li><strong>Đóng góp chính:</strong> Kiểm toán dữ liệu bài báo, thiết kế cẩm nang phân vai (Role-Aware Guide), ma trận thực nghiệm 14,400 runs, và prototype web ngoại tuyến.</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        title: "1. Bối Cảnh Nghiên Cứu: Nhu Cầu Hỗ Trợ An Ninh Gia Đình",
+        subtitle: "Khái niệm Cybersecurity Caregiving và thực trạng người dùng tại nhà",
+        content: `
+          <ul>
+            <li>Người dùng gia đình thường xuyên đối mặt với: Phishing, Ransomware, tài khoản bị hack, IoT bị chiếm đoạt.</li>
+            <li>Đại đa số người dùng <strong>không có điều kiện tiếp cận hỗ trợ CNTT chuyên nghiệp</strong>.</li>
+            <li><strong>80.12% người dùng</strong> phụ thuộc vào người thân hỗ trợ an ninh mạng (Bảng 5 bài báo gốc, n=129/161).</li>
+            <li>Người có hiểu biết công nghệ đóng vai trò <em>"Cybersecurity Caregiver"</em> hỗ trợ an toàn số cho cả gia đình.</li>
+            <li>Mối quan hệ hỗ trợ mang tính phi chính thức, dựa vào lòng tin nhưng thiếu chuẩn mực an toàn bài bản.</li>
+          </ul>
+        `
+      },
+      {
+        title: "2. Con Dao Hai Lưỡi: Các Lỗ Hổng Trong Hỗ Trợ Phi Chính Thức",
+        subtitle: "Phát hiện thực nghiệm về các rủi ro phát sinh từ bài báo gốc của Sein et al. (2026)",
+        content: `
+          <ul>
+            <li><strong class="tag-rose">Rào cản tâm lý né tránh hỏi (33.0%):</strong> 21.96% sợ làm phiền người thân; 14.63% cảm thấy xấu hổ vì thiếu hiểu biết kỹ thuật [p.10].</li>
+            <li><strong class="tag-rose">Chia sẻ thông tin xác thực nguy hiểm (18.61%):</strong> Người nhận đọc to hoặc nhắn tin mã PIN ngân hàng, mật khẩu chính cho người hỗ trợ (Q22d).</li>
+            <li><strong class="tag-rose">Mất quyền kiểm soát thiết bị (10.0%):</strong> Giao toàn quyền điều khiển từ xa mà không có sự giám sát của chủ thiết bị (Q22e).</li>
+            <li><strong class="tag-rose">Hậu quả tiêu cực:</strong> 37.98% nhận lời khuyên sai, 14.73% hình thành sự lệ thuộc số vĩnh viễn.</li>
+          </ul>
+        `
+      },
+      {
+        title: "3. Tái Lập Có Chọn Lọc & Kiểm Toán Dữ Liệu Bài Báo Gốc",
+        subtitle: "Phát hiện sai lệch in ấn nội bộ và lập danh mục 9 giới hạn thực nghiệm (L1-L9)",
+        content: `
+          <table class="slide-table">
+            <tr><th>Biến kiểm toán</th><th>Số in trong bài</th><th>Số tính toán chính xác</th><th>Đánh giá kiểm toán</th></tr>
+            <tr><td>support_sufficient / no</td><td>3.01%</td><td>4/129 = <strong>3.10%</strong></td><td><strong class="tag-rose">DISCREPANCY (likely_typo)</strong></td></tr>
+            <tr><td>Nhóm tuổi hàng đầu</td><td>"18-34" (n=6)</td><td>Chuẩn hóa "18-24"</td><td><strong class="tag-rose">DISCREPANCY (label_typo)</strong></td></tr>
+            <tr><td>hours_work_school &le; 10h</td><td>3.72%</td><td>6/161 = 3.73%</td><td>Lệch làm tròn nhỏ (rounding)</td></tr>
+          </table>
+          <p style="margin-top: 1rem; font-size: 0.9rem;"><strong>9 Giới hạn thực nghiệm (L1–L9):</strong> Mẫu thuận tiện $N=161$ tại Estonia, chỉ có phân phối biên (marginals), và bài báo gốc <em>chưa hề thiết kế hay kiểm nghiệm can thiệp thực tế</em>.</p>
+        `
+      },
+      {
+        title: "4. Thiết Kế Nghiên Cứu & Cam Kết Đạo Đức (Preregistration)",
+        subtitle: "Đăng ký trước tại docs/prereg.md trước khi chạy thực nghiệm",
+        content: `
+          <ul>
+            <li><strong>Khóa giả thuyết H1–H4:</strong> Cam kết trước các ngưỡng kiểm định ($\alpha=0.05$, lợi thế SUS $\ge +5.0$, hiệu chỉnh Holm).</li>
+            <li><strong>Bảo mật ngoại tuyến tuyệt đối (assert_local_only):</strong> Chặn đứng mọi kết nối mạng ra ngoài Internet.</li>
+            <li><strong>Không sử dụng PII thật (Zero PII):</strong> Toàn bộ personas tham gia mô phỏng là nhân tạo, gắn nhãn <code>synthetic</code>.</li>
+            <li><strong>Phân chia nhóm không rò rỉ ID:</strong> Tập kịch bản thiết kế hoàn toàn độc lập với tập kịch bản đánh giá.</li>
+          </ul>
+        `
+      },
+      {
+        title: "5. Mô Hình Personas & Danh Mục 10 Kịch Bản Tác Vụ",
+        subtitle: "Hiệu chuẩn theo Bảng 5 và ánh xạ từ 22 nhu cầu Bảng 6 của Sein et al. (2026)",
+        content: `
+          <ul>
+            <li><strong>Hiệu chuẩn Personas ($N=60$):</strong> Khớp chính xác phân phối biên Bảng 5 (kiểm định $N=10,000$ lệch tối đa $|\text{dev}| \le 0.85\% \le 1.0\%$). Bảo toàn các nhóm hiếm gán nhãn <code>oversampled</code>.</li>
+            <li><strong>10 Kịch bản an ninh mạng chuẩn hóa:</strong>
+              <ul>
+                <li><em>Xử lý sự cố:</em> Thiết bị nghi nhiễm (Q8j), IoT tham gia botnet (Q8k), Ransomware tống tiền (Q7f), Email bị hack (Q7b), MXH bị hack (Q7a), Lộ mã PIN phishing (Q7c), Mã OTP không khớp (Q7d).</li>
+                <li><em>Vệ sinh số & Minh bạch:</em> Cấu hình router Wi-Fi (Q8h), Thu thập dữ liệu IoT (Q9d), Thiết lập 2FA (Q8b).</li>
+              </ul>
+            </li>
+          </ul>
+        `
+      },
+      {
+        title: "6. Can Thiệp Cốt Lõi: Cẩm Nang Hỗ Trợ Phân Vai (Role-Aware Guide)",
+        subtitle: "5 Module thành phần chuyển hóa các phát hiện thực nghiệm thành công cụ",
+        content: `
+          <ul>
+            <li><strong>1. Quy tắc Zero-Credential Sharing:</strong> Cấm chia sẻ mật khẩu/PIN, người nhận luôn tự nhập liệu.</li>
+            <li><strong>2. Kịch bản giao tiếp không phán xét:</strong> Mẫu câu mở lời đồng cảm giúp xóa tan nỗi sợ xấu hổ (Q20).</li>
+            <li><strong>3. Cây quyết định Tự xử lý vs Leo thang:</strong> Phân luồng khẩn cấp (khóa thẻ ngân hàng / CERT) vs vệ sinh số.</li>
+            <li><strong>4. Từ khóa tự tra cứu & Hands-off:</strong> Người hỗ trợ chỉ hướng dẫn bằng lời, không giật chuột/bàn phím.</li>
+            <li><strong>5. Xác minh lại & Đóng phiên sạch:</strong> Kiểm tra lại email khôi phục và ngắt công cụ chia sẻ màn hình.</li>
+          </ul>
+          <p style="margin-top: 0.75rem; font-size: 0.9rem;">Điểm chất lượng nhận thức: $Q_{\text{variant}} = 0.10 + 0.05 \times (\text{module kích hoạt}) \in [0.10, 0.35]$.</p>
+        `
+      },
+      {
+        title: "7. Mô Hình Nhận Thức & Ma Trận Thực Nghiệm Có Kiểm Soát",
+        subtitle: "14,400 lượt thử nghiệm qua 3 hạt giống ngẫu nhiên độc lập",
+        content: `
+          <p><strong>Phương trình đại lý nhận thức (Cognitive Agent):</strong></p>
+          <p style="background: #182234; padding: 0.5rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem;">
+            P(thành công) = &sigma;(&beta;0 + &beta;_skill &times; Skill - &beta;_anxiety &times; Anxiety + &beta;_trust &times; Trust + &gamma;_guide &times; Q_guide - &delta;_diff)
+          </p>
+          <ul style="margin-top: 1rem;">
+            <li><strong>Ma trận nhân tố đầy đủ:</strong> 8 cẩm nang &times; 3 seeds {13, 42, 2026} &times; 60 personas &times; 10 tác vụ = <strong>14,400 trials</strong>.</li>
+            <li><strong>Hiệu năng ấn tượng:</strong> Chạy toàn bộ 14,400 lượt thử trong <strong>0.939 giây</strong> (0.065 ms/trial).</li>
+            <li><strong>Lưu trữ hiện vật kiểm toán:</strong> Đầy đủ 7 hiện vật trong <code>experiments/runs/</code> (config, git_sha, env, resources, timing, log, parquet).</li>
+          </ul>
+        `
+      },
+      {
+        title: "8. Kết Quả H1: Tỷ Lệ Hoàn Thành Tác Vụ (Strict Success)",
+        subtitle: "Cẩm nang phân vai cải thiện tỷ lệ thành công nghiêm ngặt vượt trội",
+        content: `
+          <table class="slide-table">
+            <tr><th>Điều kiện cẩm nang</th><th>Thành công</th><th>Tỷ lệ Strict Success</th><th>Chênh lệch [95% CI]</th><th>Kiểm định</th></tr>
+            <tr><td>Baseline FAQ</td><td>572 / 1800</td><td>31.78%</td><td>---</td><td>---</td></tr>
+            <tr><td>Variant Phân vai</td><td>780 / 1800</td><td><strong class="tag-green">43.33%</strong></td><td><strong class="tag-green">+11.56%</strong> [10.06%, 13.06%]</td><td>&chi;&sup2; = 50.84, p &lt; 0.001</td></tr>
+          </table>
+          <ul style="margin-top: 1rem;">
+            <li><strong class="tag-green">Kết luận: BÁC BỎ H0 (Ủng hộ H1)</strong> với effect size Cohen's $h = 0.2393$.</li>
+            <li><strong>Toàn bộ 10/10 kịch bản</strong> đều đạt ý nghĩa thống kê sau hiệu chỉnh Holm-Bonferroni.</li>
+            <li>Tình huống tăng mạnh nhất (+12.22%): Thiết bị nghi nhiễm (SCN-01) và Lộ mã PIN phishing (SCN-07).</li>
+          </ul>
+        `
+      },
+      {
+        title: "9. Kết Quả H2: Thang Đo Usability Chuẩn Hóa (SUS Score)",
+        subtitle: "Nâng điểm Usability từ mức Biên giới (Grade F/D) lên mức Tốt (Grade B)",
+        content: `
+          <table class="slide-table">
+            <tr><th>Điều kiện cẩm nang</th><th>Điểm SUS TB (SD)</th><th>Phân hạng Grade</th><th>Tính từ đánh giá</th><th>Mức chấp nhận</th></tr>
+            <tr><td>Baseline FAQ</td><td>59.95 (7.72)</td><td>Grade F/D</td><td>Poor / OK</td><td>Marginal</td></tr>
+            <tr><td>Variant Phân vai</td><td><strong class="tag-green">76.94</strong> (8.01)</td><td><strong class="tag-green">Grade B</strong></td><td><strong class="tag-green">Good</strong></td><td><strong class="tag-green">Acceptable</strong></td></tr>
+          </table>
+          <ul style="margin-top: 1rem;">
+            <li><strong class="tag-green">Kết luận: BÁC BỎ H0 (Ủng hộ H2)</strong>. Mức tăng <strong>+16.99 điểm SUS</strong> (vượt xa ngưỡng &ge; +5.0).</li>
+            <li>Khoảng tin cậy Bootstrap 95% CI: [16.57, 17.44], Wilcoxon signed-rank $W = 12792.5, p < 0.001$.</li>
+            <li>Độ lớn tác động Cliff's &delta; = 0.5632 (Hiệu ứng lớn theo chuẩn khoa học hành vi).</li>
+          </ul>
+        `
+      },
+      {
+        title: "10. Báo Cáo Trung Thực Kết Quả Âm (H3) & Bão Hòa Chủ Đề (H4)",
+        subtitle: "Minh bạch học thuật: Không gọt giũa số liệu và kiểm định bão hòa định tính",
+        content: `
+          <ul>
+            <li><strong>Giả thuyết H3 (Hiệu ứng tương tác kỹ năng): Chưa đủ bằng chứng bác bỏ H0.</strong>
+              <ul>
+                <li>Nhóm kỹ năng thấp (&le; 2): Tăng +11.40% (30.12% &rarr; 41.52%).</li>
+                <li>Nhóm kỹ năng cao (&ge; 4): Tăng +11.75% (33.64% &rarr; 45.39%).</li>
+                <li>Chênh lệch DiD = -0.35% (p = 0.903). Cẩm nang phân vai có lợi ích đồng đều cho cả hai nhóm, không tạo ra sự phân hóa quá mức.</li>
+              </ul>
+            </li>
+            <li><strong>Giả thuyết H4: Độ tin cậy mã hóa & Bão hòa chủ đề (Ủng hộ H4).</strong>
+              <ul>
+                <li>Độ đồng thuận liên mã hóa: Cohen's &kappa; = 0.778 &ge; 0.60.</li>
+                <li>Đường cong Monte Carlo (1000 shuffles) đạt bão hòa 95% chủ đề tại <strong>bản ghi thứ 14</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        `
+      },
+      {
+        title: "11. Nghiên Cứu Bóc Tách Thành Phần Can Thiệp (Ablation Study)",
+        subtitle: "Xác định đóng góp biên của từng module khi loại bỏ khỏi Variant",
+        content: `
+          <ul>
+            <li><strong>1. Cây quyết định leo thang:</strong> Làm giảm SUS nhiều nhất (<strong class="tag-rose">-6.00 điểm SUS</strong>). Thiếu cây quyết định khiến người dùng mất phương hướng khi gặp sự cố phức tạp.</li>
+            <li><strong>2. Quy tắc Zero-Credential:</strong> Làm giảm <strong class="tag-rose">-3.49 điểm SUS</strong> và <strong class="tag-rose">-2.67% tỷ lệ thành công</strong>. Mất ranh giới an toàn làm tăng lo âu riêng tư.</li>
+            <li><strong>3. Kịch bản giao tiếp:</strong> Làm giảm tỷ lệ thành công nhiều nhất (<strong class="tag-rose">-3.39% Strict Success</strong>). Giao tiếp gượng gạo làm tăng sự e dè và làm chậm quá trình khắc phục.</li>
+            <li><strong>4. Xác minh lại & Từ khóa tự lập:</strong> Cùng làm giảm <strong class="tag-rose">-2.12 điểm SUS</strong>.</li>
+          </ul>
+        `
+      },
+      {
+        title: "12. Phân Tích Độ Nhạy (±20%) & Ma Trận Leo Thang",
+        subtitle: "Đảm bảo kết luận không phụ thuộc vào thiết lập tham số ban đầu",
+        content: `
+          <ul>
+            <li><strong>Quét độ nhạy &plusmn;20% trên 4 tham số nhận thức:</strong>
+              <ul>
+                <li>Lợi thế hoàn thành tác vụ của Variant luôn duy trì từ <strong>+9.56% đến +13.56%</strong> (100% trường hợp p &lt; 0.001).</li>
+                <li>Lợi thế điểm SUS của Variant luôn đạt từ <strong>+16.14 đến +17.84 điểm</strong> (100% vượt ngưỡng +5.0).</li>
+                <li>Khẳng định kết luận nghiên cứu là bền vững thực nghiệm (empirically robust).</li>
+              </ul>
+            </li>
+            <li><strong>Ma trận nhầm lẫn leo thang (Appropriate Escalation):</strong> Tỷ lệ quyết định đúng tăng từ 54.2% (Baseline) lên <strong>88.6% (Variant)</strong>.</li>
+          </ul>
+        `
+      },
+      {
+        title: "13. Sản Phẩm Prototype Web Ngoại Tuyến (prototype/)",
+        subtitle: "Công cụ tương tác 100% Offline phục vụ thử nghiệm người dùng và pilot",
+        content: `
+          <ul>
+            <li><strong>Công nghệ:</strong> HTML5, Vanilla CSS, Vanilla JavaScript. Zero CDNs, Zero External Fonts.</li>
+            <li><strong>Chức năng chính:</strong>
+              <ul>
+                <li><em>So sánh cẩm nang:</em> Chuyển đổi Baseline FAQ &harr; Variant Role-Aware, kiểm tra Ablation trực tiếp.</li>
+                <li><em>Task Runner:</em> Chạy 10 kịch bản thực nghiệm, đồng hồ bấm giờ, checklist lỗi, đánh giá leo thang.</li>
+                <li><em>Form SUS 10 câu Brooke (1996):</em> Tính điểm tự động thời gian thực (Score, Grade, Adjective).</li>
+                <li><em>Xuất dữ liệu ẩn danh:</em> Tải file JSON trực tiếp từ bộ nhớ, không có PII hay tracker.</li>
+              </ul>
+            </li>
+            <li><strong>Docker:</strong> <code>docker compose up prototype</code> &rarr; mở ngay trên <code>localhost:8080</code>.</li>
+          </ul>
+        `
+      },
+      {
+        title: "14. Phân Định Ranh Giới Đóng Góp Riêng (Academic Integrity)",
+        subtitle: "Minh bạch giữa công trình gốc của Sein et al. (2026) và đóng góp độc lập của DT147",
+        content: `
+          <table class="slide-table">
+            <tr><th>Hạng mục</th><th>Công trình gốc Sein et al. (2026)</th><th>Đóng góp độc lập của Đề tài DT147</th></tr>
+            <tr><td>Dữ liệu khảo sát</td><td>Thu thập thực tế Estonia (N=161, 147, 10)</td><td>Không thu thập thêm người thật. Dùng làm căn cứ hiệu chuẩn biên</td></tr>
+            <tr><td>Kiểm toán dữ liệu</td><td>Bảng tổng hợp có lỗi in ấn chưa chú thích</td><td><strong>Phát hiện sai lệch 3.01% vs 3.10%</strong> và lỗi nhãn tuổi 18-34</td></tr>
+            <tr><td>Thiết kế can thiệp</td><td>Khuyến nghị lý thuyết định tính chung</td><td><strong>Thiết kế Cẩm nang Phân vai hoàn chỉnh</strong> với 5 module</td></tr>
+            <tr><td>Mô phỏng & Đánh giá</td><td>Thống kê mô tả</td><td><strong>Ma trận 14,400 runs</strong>, kiểm định phi tham số, ablation, độ nhạy &plusmn;20%</td></tr>
+            <tr><td>Sản phẩm phần mềm</td><td>Không có phần mềm</td><td><strong>Ứng dụng web offline 100%</strong>, Task runner, bộ tính SUS</td></tr>
+          </table>
+        `
+      },
+      {
+        title: "15. Kết Luận & Khuyến Nghị Thực Tiễn Cho Gia Đình",
+        subtitle: "4 Nguyên tắc vàng cho người chăm sóc an toàn số gia đình",
+        content: `
+          <ol style="padding-left: 1.5rem; line-height: 1.8;">
+            <li><strong>Tuân thủ quy tắc Zero-Credential:</strong> Tuyệt đối không yêu cầu người thân đọc to hay nhắn mã PIN, OTP, mật khẩu.</li>
+            <li><strong>Thực hành hướng dẫn "Hands-off":</strong> Kiên nhẫn hướng dẫn bằng lời và gửi từ khóa tìm kiếm, không giật chuột/bàn phím làm hộ.</li>
+            <li><strong>Nắm vững ngưỡng leo thang:</strong> Ngắt mạng và gọi ngay hotline ngân hàng khóa thẻ khi nghi lộ PIN/phishing.</li>
+            <li><strong>Giao tiếp đồng cảm, không phán xét:</strong> Khen ngợi khi người thân chủ động hỏi, xóa bỏ mặc cảm xấu hổ.</li>
+          </ol>
+          <div style="margin-top: 1.5rem; text-align: center; color: var(--accent-green); font-weight: bold;">
+            Cảm Ơn Thầy Cô và Các Bạn Đã Theo Dõi!
+          </div>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+
+    function renderSlide(idx) {
+      currentSlide = idx;
+      const s = SLIDES[idx];
+      const contentEl = document.getElementById("slide-content");
+      const numEl = document.getElementById("slide-number-display");
+      const counterEl = document.getElementById("counter-display");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+
+      contentEl.innerHTML = `
+        <h1>${s.title}</h1>
+        <h2>${s.subtitle}</h2>
+        <div class="slide-body">${s.content}</div>
+      `;
+
+      numEl.textContent = `Trang ${idx + 1} / ${SLIDES.length}`;
+      counterEl.textContent = `Slide ${idx + 1} of ${SLIDES.length}`;
+
+      btnPrev.disabled = (idx === 0);
+      btnNext.disabled = (idx === SLIDES.length - 1);
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (currentSlide > 0) renderSlide(currentSlide - 1);
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (currentSlide < SLIDES.length - 1) renderSlide(currentSlide + 1);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" && currentSlide > 0) {
+        renderSlide(currentSlide - 1);
+      } else if (e.key === "ArrowRight" && currentSlide < SLIDES.length - 1) {
+        renderSlide(currentSlide + 1);
+      }
+    });
+
+    renderSlide(0);
+  </script>
+</body>
+</html>

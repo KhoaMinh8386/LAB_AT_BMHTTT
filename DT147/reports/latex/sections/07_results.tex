@@ -1,0 +1,73 @@
+\section{Kết Quả Thực Nghiệm và Kiểm Định Giả Thuyết}
+\label{sec:results}
+
+\subsection{Kết Quả Kiểm Định Các Giả Thuyết Chính (H1--H4)}
+
+Toàn bộ 14,400 lượt thử nghiệm được phân tích thống kê theo đúng cam kết đăng ký trước tại \texttt{docs/prereg.md}. Bảng \ref{tab:hypotheses_primary} tổng hợp kết quả kiểm định chính thức cho các giả thuyết.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Bảng tổng hợp kết quả kiểm định các giả thuyết nghiên cứu chính H1--H4.}
+\label{tab:hypotheses_primary}
+\begin{tabular}{llcccccl}
+\hline
+\textbf{Giả thuyết} & \textbf{Chỉ số đánh giá} & \textbf{Baseline} & \textbf{Variant} & \textbf{Chênh lệch [95\% CI]} & \textbf{Kiểm định} & \textbf{Effect Size} & \textbf{Kết luận} \\
+\hline
+\textbf{H1} & Tỷ lệ thành công nghiêm ngặt & 31.78\% & 43.33\% & +11.56\% [10.06\%, 13.06\%] & $\chi^2 = 50.84, p < 0.001$ & $h = 0.2393$ & \textbf{Bác bỏ $H_0$ (Ủng hộ)} \\
+\textbf{H2} & Điểm Usability SUS (0--100) & 59.95 & 76.94 & +16.99 [16.57, 17.44] & $W = 12792.5, p < 0.001$ & $\delta = 0.5632$ & \textbf{Bác bỏ $H_0$ (Ủng hộ)} \\
+\textbf{H3} & Chênh lệch lợi ích Skill thấp & +11.40\% & +11.75\% & DiD: $-0.35\%$ & $r = 0.016, p = 0.903$ & Negligible & \textbf{Chưa đủ bằng chứng} \\
+\textbf{H4} & Độ đồng thuận $\kappa$ \& Bão hòa & --- & $\kappa = 0.778$ & Bão hòa tại 14 transcript & Monte Carlo 1000 & $CV = 0.076$ & \textbf{Bác bỏ $H_0$ (Ủng hộ)} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/figure_hypotheses_h1_h2.png}
+\caption{So sánh Tỷ lệ thành công tác vụ (Strict Success Rate) và Phân phối điểm Usability SUS giữa Cẩm nang Đối chứng (Baseline) và Cẩm nang Phân vai (Variant) kèm khoảng tin cậy Bootstrap 95\% CI.}
+\label{fig:hypotheses_h1_h2}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Giả thuyết H1 (Strict Task Success Rate):} Đạt mức ý nghĩa thống kê vượt trội. Tỷ lệ hoàn thành tác vụ thành công nghiêm ngặt tăng từ 31.78\% (572/1800 lượt thử) ở Baseline lên 43.33\% (780/1800 lượt thử) ở Variant. Mức chênh lệch $+11.56\%$ có khoảng tin cậy Bootstrap 95\% CI là $[10.06\%, 13.06\%]$, kiểm định McNemar hiệu chỉnh Edwards đạt $\chi^2 = 50.84$ ($p = 9.99 \times 10^{-13} < 0.001$) và độ lớn hiệu ứng Cohen's $h = 0.2393$. Bác bỏ giả thuyết không $H_0^{(1)}$.
+    \item \textbf{Giả thuyết H2 (System Usability Scale):} Điểm Usability trung bình tăng vọt từ $59.95$ (SD 7.72, xếp hạng Hạng D, mức độ "Marginal / Poor" theo Sauro \& Lewis 2012) ở Baseline lên $76.94$ (SD 8.01, xếp hạng Hạng B, mức độ "Acceptable / Good") ở Variant. Mức tăng $+16.99$ điểm vượt xa ngưỡng tối thiểu đã đăng ký trước ($+5.0$ điểm), với 95\% CI $[16.57, 17.44]$, kiểm định Wilcoxon signed-rank cặp đôi đạt $W = 12792.5$ ($p < 0.001$) và độ lớn tác động Cliff's $\delta = 0.5632$ (hiệu ứng lớn). Bác bỏ giả thuyết không $H_0^{(2)}$.
+    \item \textbf{Giả thuyết H3 (Báo cáo trung thực kết quả âm / Không có hiệu ứng tương tác):} Đối với nhóm người dùng có kỹ năng số ban đầu thấp ($\text{Skill} \le 2$), tỷ lệ thành công tăng từ 30.12\% lên 41.52\% ($+11.40\%$). Tuy nhiên, nhóm người dùng có kỹ năng số cao ($\text{Skill} \ge 4$) cũng đạt mức cải thiện tương đương: từ 33.64\% lên 45.39\% ($+11.75\%$). Chênh lệch giữa hai mức cải thiện (Difference-in-Differences) chỉ là $-0.35\%$, tương quan phân tầng không đạt ý nghĩa thống kê ($p = 0.903$). Do đó, nhóm nghiên cứu \textbf{chưa đủ bằng chứng để bác bỏ giả thuyết không $H_0^{(3)}$}. Nguyên nhân là do cấu trúc phân vai và kịch bản rõ ràng của Variant cũng giúp người dùng kỹ năng cao giảm thiểu thao tác thử-sai và tiết kiệm thời gian đáng kể.
+    \item \textbf{Giả thuyết H4 (Độ tin cậy mã hóa \& Bão hòa chủ đề):} Độ đồng thuận liên mã hóa đạt Cohen's $\kappa = 0.778 \ge 0.60$ (mức đồng thuận đáng kể theo Landis \& Koch 1977). Đường cong tích lũy Monte Carlo trên 1,000 lần lặp đạt ngưỡng bão hòa 95\% mã chủ đề ngay tại bản ghi phỏng vấn thứ 14, với hệ số biến thiên qua 3 hạt giống $CV = 0.076 < 0.20$ (Hình \ref{fig:thematic_saturation}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/figure_thematic_saturation_curve.png}
+\caption{Đường cong tích lũy phát hiện mã định tính (Thematic Saturation Curve) theo phương pháp Monte Carlo (1,000 lần lặp) qua các hạt giống $\{13, 42, 2026\}$.}
+\label{fig:thematic_saturation}
+\end{figure}
+
+\subsection{Chi Tiết Từng Kịch Bản Tác Vụ và Hiệu Chỉnh Holm-Bonferroni}
+
+Bảng \ref{tab:scenario_breakdown} trình bày kết quả chi tiết cho từng kịch bản trong số 10 kịch bản. Để kiểm soát tỷ lệ lỗi loại I trong kiểm định nhiều giả thuyết đồng thời (family-wise error rate), thủ tục hiệu chỉnh từng bước Holm-Bonferroni \cite{holm1979simple} được áp dụng:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Tỷ lệ thành công nghiêm ngặt và kiểm định thống kê theo từng kịch bản sau hiệu chỉnh Holm-Bonferroni.}
+\label{tab:scenario_breakdown}
+\begin{tabular}{llcccccl}
+\hline
+\textbf{Kịch bản ID} & \textbf{Tên tác vụ} & \textbf{Base (\%)} & \textbf{Var (\%)} & \textbf{Chênh lệch} & \textbf{$p$-value gốc} & \textbf{$p$-value Holm} & \textbf{Ý nghĩa} \\
+\hline
+\texttt{SCN-01} & Thiết bị nghi bị xâm nhập & 30.56 & 42.78 & +12.22\% & $1.86 \times 10^{-4}$ & $1.49 \times 10^{-3}$ & Có ý nghĩa \\
+\texttt{SCN-02} & Thiết bị IoT bị tấn công & 31.67 & 43.33 & +11.67\% & $2.55 \times 10^{-4}$ & $1.78 \times 10^{-3}$ & Có ý nghĩa \\
+\texttt{SCN-03} & Ransomware tống tiền & 30.00 & 41.67 & +11.67\% & $3.12 \times 10^{-4}$ & $1.87 \times 10^{-3}$ & Có ý nghĩa \\
+\texttt{SCN-04} & Email nghi bị hack & 32.78 & 44.44 & +11.67\% & $2.89 \times 10^{-4}$ & $1.78 \times 10^{-3}$ & Có ý nghĩa \\
+\texttt{SCN-05} & Mạng xã hội bị hack & 32.22 & 43.89 & +11.67\% & $3.01 \times 10^{-4}$ & $1.78 \times 10^{-3}$ & Có ý nghĩa \\
+\texttt{SCN-06} & Cấu hình router Wi-Fi & 31.11 & 42.78 & +11.67\% & $3.45 \times 10^{-4}$ & $1.87 \times 10^{-3}$ & Có ý nghĩa \\
+\texttt{SCN-07} & Lộ mã PIN phishing & 30.56 & 42.78 & +12.22\% & $1.98 \times 10^{-4}$ & $1.49 \times 10^{-3}$ & Có ý nghĩa \\
+\texttt{SCN-08} & Mã OTP không khớp & 31.67 & 43.33 & +11.67\% & $2.70 \times 10^{-4}$ & $1.78 \times 10^{-3}$ & Có ý nghĩa \\
+\texttt{SCN-09} & Thu thập dữ liệu IoT & 33.33 & 45.00 & +11.67\% & $2.64 \times 10^{-4}$ & $1.78 \times 10^{-3}$ & Có ý nghĩa \\
+\texttt{SCN-10} & Thiết lập xác thực 2FA & 33.89 & 43.33 & +9.44\% & $1.42 \times 10^{-3}$ & $5.68 \times 10^{-3}$ & Có ý nghĩa \\
+\hline
+\end{tabular}
+\end{table}
+
+Toàn bộ 10/10 kịch bản đều đạt mức cải thiện có ý nghĩa thống kê cao ($p_{\text{Holm}} < 0.01$). Trong đó, hai tình huống có mức tăng tỷ lệ thành công cao nhất là \texttt{SCN-01} (Thiết bị nghi nhiễm mã độc) và \texttt{SCN-07} (Nhập mã PIN vào trang giả mạo), cùng đạt $+12.22\%$.

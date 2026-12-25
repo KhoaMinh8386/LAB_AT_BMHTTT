@@ -1,0 +1,14 @@
+demographic,category,n,source_page
+age,18-34,4,4
+age,35-64,3,4
+age,65+,0,4
+gender,male,4,4
+gender,female,2,4
+gender,other,0,4
+gender,prefer not to disclose,1,4
+education,primary school (9 yrs),0,4
+education,grammar school,1,4
+education,vocational education,1,4
+education,undergraduate,2,4
+education,graduate,2,4
+education,phd,1,4

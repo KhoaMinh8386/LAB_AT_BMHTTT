@@ -1,0 +1,41 @@
+matrix:
+  guides:
+  - baseline
+  - variant
+  - null_variant
+  - variant_ablate_scripts
+  - variant_ablate_escalation
+  - variant_ablate_privacy
+  - variant_ablate_self_reliance
+  - variant_ablate_reverification
+  seeds:
+    primary:
+    - 13
+    - 42
+    - 2026
+    extended:
+    - 7
+    - 21
+    - 99
+    - 123
+    - 314
+    - 555
+    - 777
+  persona_strata:
+    roles:
+    - supporter
+    - help_seeker
+    digital_skills:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    trust_levels:
+    - low
+    - medium
+    - high
+  sample_sizes:
+    n_personas: 60
+    n_scenarios: 10
+    bootstrap_samples: 2000

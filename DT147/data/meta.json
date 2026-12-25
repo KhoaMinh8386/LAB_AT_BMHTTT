@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "bootstrap": 1000,
+  "n_southampton_total": 800,
+  "n_southampton_used": 800,
+  "n_southampton_ols": 800,
+  "cronbach_alpha": {
+    "SUS": 0.719,
+    "SEV": 0.618,
+    "SE": 0.679,
+    "INT": 0.885
+  },
+  "cybersafe_audit": {
+    "n_raw": 382,
+    "n_cleaned": 382,
+    "cells_changed_raw_vs_cleaned": 0,
+    "missing_cells_raw": 0,
+    "duplicates_raw": 0,
+    "gender_other_or_pns_%": 60.209,
+    "under18_%": 13.351,
+    "pairwise_rho_mean": 0.205,
+    "pairwise_rho_min": 0.057,
+    "pairs_positive_%": 100.0,
+    "rho_Q8(guessable pw)_vs_Q5(unique pw)": 0.269,
+    "rho_Q22(unofficial apps)_vs_Q15(updates)": 0.154,
+    "rho_Q22(unofficial apps)_vs_Q23(awareness)": 0.153,
+    "chi2_Q7(PM)_vs_Q9(2FA)_p": 0.98,
+    "uniform_chi2_rejected_vars": 22
+  },
+  "free_text_n": 83,
+  "responsibility_selections": 889,
+  "responsibility_respondents": 127,
+  "ess": {
+    "Southampton": 533.05,
+    "CyberSafe (>=18)": 243.5
+  },
+  "age_means_soton_SE": {
+    "18-29": 3.986,
+    "30-49": 4.061,
+    "50-69": 3.987,
+    "70+": 4.267
+  }
+}

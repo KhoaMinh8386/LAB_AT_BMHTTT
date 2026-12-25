@@ -1,0 +1,38 @@
+variable,category_as_printed,n,percent_as_printed,denominator,source_page
+age,18-34,42,26.09,161,7
+age,25-34,26,16.15,161,7
+age,35-44,29,18.01,161,7
+age,45-54,36,22.36,161,7
+age,55-64,16,9.93,161,7
+age,65-74,8,4.97,161,7
+age,75+,4,2.48,161,7
+gender,male,73,45.34,161,7
+gender,female,83,51.55,161,7
+gender,other,2,1.24,161,7
+gender,prefer not to disclose,3,1.86,161,7
+education,primary school 9 yrs,1,0.62,161,7
+education,grammar school,46,28.57,161,7
+education,vocational education,5,3.1,161,7
+education,higher education,107,66.46,161,7
+education,prefer not to disclose,2,1.24,161,7
+socioeconomic,employed,106,65.84,161,7
+socioeconomic,unemployed,6,3.72,161,7
+socioeconomic,retired,9,5.59,161,7
+socioeconomic,pupil or student,31,19.26,161,7
+socioeconomic,housewife/husband,5,3.1,161,7
+socioeconomic,recruit,4,2.49,161,7
+hours_work_school,up to 10h,32,19.88,161,7
+hours_work_school,11-20h,26,16.15,161,7
+hours_work_school,21-40h,60,37.27,161,7
+hours_work_school,41+h,43,26.71,161,7
+hours_other,up to 10h,39,24.22,161,7
+hours_other,11-20h,67,41.61,161,7
+hours_other,21-40h,38,23.6,161,7
+hours_other,41+h,17,10.56,161,7
+has_caregiver,yes,129,80.12,161,7
+has_caregiver,no,32,19.88,161,7
+support_sufficient,yes,95,73.64,129,7
+support_sufficient,maybe,30,23.27,129,7
+support_sufficient,no,4,3.01,129,7
+need_caregiver,yes,15,46.88,32,7
+need_caregiver,no,17,53.13,32,7

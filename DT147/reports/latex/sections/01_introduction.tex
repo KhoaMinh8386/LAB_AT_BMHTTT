@@ -1,0 +1,34 @@
+\section{Giới Thiệu và Động Lực Nghiên Cứu}
+\label{sec:introduction}
+
+Trong bối cảnh quá trình chuyển đổi số diễn ra mạnh mẽ trên phạm vi toàn cầu, an ninh mạng không còn là vấn đề kỹ thuật thuần túy dành riêng cho các tổ chức hay doanh nghiệp, mà đã trở thành mối quan tâm sống còn đối với từng hộ gia đình \cite{wash2010folk, redmiles2020informal}. Người dùng tại nhà thường xuyên phải đối mặt với các nguy cơ mạng phức tạp như lừa đảo phi tài chính (phishing), mã độc tống tiền (ransomware), chiếm đoạt tài khoản trực tuyến và rò rỉ dữ liệu qua các thiết bị Internet vạn vật (IoT). Tuy nhiên, đại đa số người dùng không có điều kiện tiếp cận các dịch vụ hỗ trợ công nghệ thông tin chuyên nghiệp để xử lý các vấn đề phát sinh thường nhật \cite{renaud2020caregiving}.
+
+Thay vào đó, họ tìm kiếm sự trợ giúp từ mạng lưới xã hội không chính thức---chủ yếu là các thành viên trong gia đình, họ hàng, bạn bè hoặc đồng nghiệp có hiểu biết kỹ thuật tốt hơn \cite{sein2026cybersecurity}. Khái niệm \textit{"Cybersecurity Caregiving"} (chăm sóc an ninh mạng) phản ánh mối quan hệ hỗ trợ liên thế hệ này, trong đó người có kỹ năng số cao hơn tự nguyện đóng vai trò là "người chăm sóc" an toàn số cho người thân lớn tuổi hoặc ít kinh nghiệm hơn.
+
+Mặc dù hỗ trợ không chính thức là cứu cánh phổ biến và tức thời, bài báo nền tảng gần đây của Sein, Sütterlin và Mällo (2026) công bố trên tạp chí \textit{Journal of Cybersecurity} đã chỉ ra rằng hình thức hỗ trợ này mang tính chất hai mặt (\textit{double-edged sword}) \cite{sein2026cybersecurity}:
+\begin{enumerate}
+    \item \textbf{Mặt bảo vệ:} Người chăm sóc giải quyết nhanh các tình huống khẩn cấp, hướng dẫn cài đặt phần mềm và hỗ trợ người thân vượt qua rào cản kỹ thuật số.
+    \item \textbf{Mặt rủi ro tiềm ẩn:} Quá trình hỗ trợ tự phát thiếu chuẩn mực thường làm phát sinh các nguy cơ nghiêm trọng, bao gồm chia sẻ thông tin xác thực nhạy cảm (18.61\% người dùng khai báo từng chia sẻ mã PIN với người hỗ trợ), giao toàn quyền kiểm soát máy tính từ xa (10.0\%), rò rỉ dữ liệu cá nhân, và đặc biệt là tâm lý ức chế, xấu hổ hoặc sợ phiền hà khiến 33\% người dùng trì hoãn hoặc né tránh yêu cầu giúp đỡ.
+\end{enumerate}
+
+\subsection{Mục Tiêu và Đóng Góp của Dự Án DT147}
+
+Nhận thức được khoảng trống giữa các khuyến nghị lý thuyết của bài báo gốc và nhu cầu triển khai can thiệp thực tế, đề tài DT147 được thiết kế với hai trụ cột chính:
+\begin{enumerate}
+    \item \textbf{Tái lập có chọn lọc và kiểm toán tính nhất quán dữ liệu (Selective Replication \& Data Audit):} Số hóa toàn bộ Bảng 4 (Ánh xạ câu hỏi khảo sát sang các câu hỏi nghiên cứu RQ1--RQ4), Bảng 5 (Đặc trưng nhân khẩu học người tham gia, $N=161$), và Bảng 6 (Xếp hạng 22 nhu cầu và thách thức an ninh mạng, $N=147$). Thực hiện kiểm toán tự động, phát hiện và ghi nhận minh bạch các sai lệch số liệu nội bộ của bài báo gốc mà không suy diễn tùy tiện.
+    \item \textbf{Thiết kế và Đánh giá Thực nghiệm Cẩm nang Phân vai (Role-Aware Guide Extension):} Thiết kế cẩm nang hỗ trợ an ninh mạng phân biệt rõ vai trò Người Hỗ Trợ (Caregiver) và Người Nhận Hỗ Trợ (Help-Seeker), trang bị kịch bản giao tiếp không phán xét, quy tắc bảo mật Zero-Credential, cây quyết định leo thang phân luồng sự cố, và nguyên tắc Hands-off. Đánh giá cẩm nang thông qua mô phỏng nhận thức có kiểm soát trên 14,400 lượt thử nghiệm và xây dựng ứng dụng web tương tác chạy ngoại tuyến 100\% (offline prototype).
+\end{enumerate}
+
+\subsection{Cấu Trúc Báo Cáo}
+
+Báo cáo nghiên cứu được tổ chức thành 10 phần chính cùng các phụ lục:
+Phần \ref{sec:paper_audit} trình bày phiếu tái lập bài báo gốc và kiểm toán dữ liệu;
+Phần \ref{sec:study_design} nêu thiết kế nghiên cứu, cam kết đạo đức, personas và kịch bản tác vụ;
+Phần \ref{sec:manifest} mô tả chi tiết manifest và tính toàn vẹn dữ liệu;
+Phần \ref{sec:methodology} trình bày chi tiết can thiệp cẩm nang, mô hình mô phỏng nhận thức và kiểm định bão hòa định tính;
+Phần \ref{sec:experiment_matrix} mô tả ma trận thực nghiệm có kiểm soát;
+Phần \ref{sec:results} trình bày kết quả kiểm định giả thuyết chính H1--H4;
+Phần \ref{sec:error_ablation_sensitivity} phân tích lỗi, đóng góp bóc tách từng module và phân tích độ nhạy $\pm 20\%$;
+Phần \ref{sec:discussion} thảo luận về các đe dọa tính hợp lệ và giới hạn chuyển giao mô hình;
+Phần \ref{sec:conclusion} đúc kết kết luận và khuyến nghị thực tiễn;
+Phần \ref{sec:independent_contributions} nêu rõ ràng, minh bạch ranh giới đóng góp riêng của nhóm nghiên cứu.

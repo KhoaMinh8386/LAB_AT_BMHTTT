@@ -1,0 +1,5 @@
+Hạng mục,Loại,Chỉ số kiểm tra,Trạng thái
+Table 5 (Demographics),Mô tả nhân khẩu N=161,Tổng mẫu=161/161,ĐÃ HIỆU CHỈNH SAI LỆCH (DISC-01..05)
+"Figure 1 (Traits, Bảng 8)",11 đặc tính,TODO_verify=4 mục,KIỂM TRA SỐ NGUYÊN (n=460)
+Table 7 (Chi-Square),Kiểm tra nhất quán,MAE(Chi2)=0.182,CONSISTENCY CHECK (KHÔNG PHẢI TÁI LẬP ĐỘC LẬP)
+Table 9 (ANOVA & Tukey),Kiểm tra nhất quán,MAE(F)=0.088,CONSISTENCY CHECK (KHÔNG PHẢI TÁI LẬP ĐỘC LẬP)

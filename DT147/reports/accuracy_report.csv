@@ -1,0 +1,13 @@
+Bảng / Hình,Loại nội dung,Mẫu số n,Số ô kiểm tra,Khớp tuyệt đối (%),MAE (điểm %),Trạng thái thẩm định,Ghi chú chi tiết
+Table 1 (Interviewees),Mô tả Nhân khẩu học,n=7,13,100.0,0.0,KHỚP HOÀN TOÀN (100% Exact),"Khớp chính xác số lượng tuổi (4/3), giới (4/2/1), học vấn (1/1/2/2/1) trang 4"
+Table 2 (Support Themes),Chủ đề Định tính,n=7 transcripts,8,100.0,0.0,KHỚP HOÀN TOÀN (100% Exact),"8 chủ đề hỗ trợ (5 Reactive, 3 Proactive) khớp nguyên văn Bảng 2 trang 5"
+Table 3 (Concerns Themes),Chủ đề Định tính,n=7 transcripts,4,100.0,0.0,KHỚP HOÀN TOÀN (100% Exact),"4 chủ đề quan ngại (Attitudes, Practices, Inevitability, Consequences) trang 5"
+Table 4 (Survey Mapping),Cấu trúc Khảo sát,29 câu hỏi,10,100.0,0.0,KHỚP HOÀN TOÀN (100% Exact),Ánh xạ toàn diện Q1-Q28 vào RQ1-RQ4; đã ghi nhận sai lệch tiêu đề RQ4->RQ3
+Table 5 (Demographics),Mô tả Khảo sát,N=161,37,94.59,0.003,ĐÃ HIỆU CHỈNH SAI LỆCH,35/37 ô khớp hoàn hảo. Đã định danh 2 lỗi in bài báo: nhãn 18-34 và 3.01% vs 3.10%
+Table 6 (Needs Ranking),Mô tả Khảo sát,n=147,66,100.0,0.0,KHỚP HOÀN TOÀN (100% Exact),"Toàn bộ 22 tình huống, thứ hạng và 3 cột tỉ lệ phần trăm khớp tuyệt đối trang 8"
+Table 8 (Labels Mapping),Ánh xạ Nhãn,11 đặc tính,11,100.0,0.0,KHỚP HOÀN TOÀN (100% Exact),Ánh xạ 1-1 giữa đặc tính mong muốn Q11 và thực tế Q15 khớp Bảng 8 trang 10
+Figure 1 (Actual Traits),Trực quan hóa,n=460 lựa chọn,11,100.0,0.0,KHỚP HOÀN TOÀN (100% Exact),Nhãn phần trăm trích xuất trực tiếp từ đồ họa vector PDF trang 10
+Figure 1 (Desired Traits),Trực quan hóa,n=470 lựa chọn,11,100.0,0.15,ƯỚC LƯỢNG TỌA ĐỘ VECTOR,Ước lượng từ tọa độ y (trục 0-20%) do bài báo không in nhãn số cột Desired
+Figure 2 (Caregiver Help & Risk),Trực quan hóa,n=129,8,100.0,0.0,KHỚP HOÀN TOÀN (100% Exact),Q22 (3 phân loại) và Q23 (5 bậc Likert) khớp 100% cả văn bản và vector trang 8
+Table 7 (Chi-Square),Kiểm định Suy diễn,N=161 (1000 iter),22,27.27,0.0,KIỂM ĐỊNH KHẢ THI (Feasibility),Mô phỏng khớp biên kiểm chứng bậc tự do và tác động hiệu chỉnh Holm-Bonferroni
+Table 9 (ANOVA),Kiểm định Suy diễn,n=129 (1000 iter),12,66.67,0.0,KIỂM ĐỊNH KHẢ THI (Feasibility),Mô phỏng khớp biên kiểm chứng tính khả thi của mô hình phân tích phương sai

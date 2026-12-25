@@ -1,0 +1,7 @@
+﻿chu_de,chi_so_sein_2026,chi_so_atp_w127,so_sanh_duoc_khong
+Trình quản lý mật khẩu,"Q8a: 53,06% cần trợ giúp (n=147; Bảng 6, hạng 21)",PWMAN_W127: 33.94% có trọng số (33.29% không trọng số; n=4942) đang sử dụng,Đặt cạnh nhau (khác cấu niệm: nhu cầu giúp vs hành vi sử dụng; không tính chênh lệch)
+Ưu tiên mật khẩu (dễ nhớ vs bảo mật),Không có mục tương ứng trong bài báo gốc,PWPREF_W127: 52.49% có trọng số (53.52% không trọng số; n=4957) ưu tiên bảo mật,Không (Sein không đo mục này)
+Cập nhật hệ điều hành smartphone,Không có mục tương ứng trong bài báo gốc,UPDATEPREF_a_W127: 79.49% có trọng số (80.75% không trọng số; n=4770) cập nhật tự động/kịp thời,Không (Sein không đo mục này)
+Liên hệ nhân khẩu học với trình quản lý mật khẩu,"Q8a (Bảng 7, N=147 giả định, 3 nhóm trả lời): V ước tính — Giới tính 0,500; Tuổi 0,296; Internet công việc 0,256; Học vấn 0,120",PWMAN_W127 (xem sein_q8a_cramers_v.csv): so xu hướng Cramér's V với 4 biến nhân khẩu học,Chỉ so xu hướng tương đối (không kiểm định khác biệt giữa hai nghiên cứu)
+Xác thực hai yếu tố (2FA),"Q8b: 42,18% cần trợ giúp cài đặt MFA (n=147; Bảng 6, hạng 22)",Không có biến hành vi bật 2FA (DKQ8_W127 chỉ đo kiến thức nhận diện ảnh 2 bước),Không (khác loại biến: hành vi/nhu cầu vs kiến thức)
+Hiệu năng mô hình học máy (Accuracy / Balanced Acc / AUC),Không huấn luyện mô hình học máy,"So sánh 4 thuật toán (LogReg, CHAID, RF, XGBoost) + Dummy trên ATP (xem results.csv)",Không (chỉ so sánh nội bộ trên ATP)

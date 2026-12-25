@@ -1,0 +1,65 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+
+# Secret and environment variables
+.env
+*.pem
+*.key
+*.token
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary and scratch files
+scratch/
+tmp/
+*.tmp
+*.log
+
+# External raw datasets and archives (verified via data/MANIFEST.json)
+*.zip
+data/raw/external/
+data/CyberSafe_*/
+data/files/
+data/Private_Citizen_Perceptions_of_Cybersecurity.xlsx

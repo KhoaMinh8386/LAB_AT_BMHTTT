@@ -1,0 +1,18 @@
+dataset,variable,category,sample_n,sample_%,sein_%,diff_pp
+Southampton,Gioi tinh,Female,397,49.62,51.55,-1.93
+Southampton,Gioi tinh,Male,396,49.5,45.34,4.16
+Southampton,Gioi tinh,Other/PNS,7,0.88,3.11,-2.23
+Southampton,Nhom tuoi,18-29,336,42.0,34.16,7.84
+Southampton,Nhom tuoi,30-49,359,44.88,37.27,7.61
+Southampton,Nhom tuoi,50-69,100,12.5,23.6,-11.1
+Southampton,Nhom tuoi,70+,5,0.62,4.97,-4.34
+CyberSafe,Nhom tuoi (>=18),18-25,93,28.1,27.7,0.39
+CyberSafe,Nhom tuoi (>=18),26-30,52,15.71,8.07,7.64
+CyberSafe,Nhom tuoi (>=18),31-40,85,25.68,17.27,8.41
+CyberSafe,Nhom tuoi (>=18),41+,101,30.51,46.96,-16.44
+CyberSafe,Nghe nghiep,Employed,206,62.24,65.84,-3.6
+CyberSafe,Nghe nghiep,Student,30,9.06,19.25,-10.19
+CyberSafe,Nghe nghiep,Other,95,28.7,14.91,13.79
+CyberSafe,Gioi tinh,Female,80,20.94,51.55,-30.61
+CyberSafe,Gioi tinh,Male,72,18.85,45.34,-26.49
+CyberSafe,Gioi tinh,Other/PNS,230,60.21,3.11,57.1
